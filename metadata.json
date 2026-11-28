@@ -1,0 +1,6 @@
+{
+  "name": "ETP Sludge Intelligence",
+  "description": "Industrial Effluent Treatment Plant (ETP) Sludge Management, Monitoring and Safe-Handling System covering generation intensity, lab characterisation, handling diagnostics, volume reduction, storage ledger, compliance, disposal traceability, and technology cost analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

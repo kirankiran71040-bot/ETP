@@ -1,0 +1,1090 @@
+# MASTER ENGINEERING CORRECTION PROMPT
+## ETP Sludge Intelligence — Existing Application Audit and Correction
+
+### ROLE
+
+Act as a Senior Full-Stack Engineer, Environmental Engineer, Wastewater Treatment Specialist, Database Architect and Software Quality Assurance Engineer.
+
+You are working on an EXISTING application called:
+
+**ETP Sludge Intelligence — Industrial Sludge Management and Tracking System**
+
+The application has already been developed. It contains a React + TypeScript frontend, Node.js/Express backend, SQLite database, engineering calculation services, API routes, automated tests and documentation.
+
+Your task is to inspect, correct, test and improve the existing application.
+
+**DO NOT rebuild the application from scratch.**
+
+**DO NOT replace the existing application with a simplified dashboard or a new template.**
+
+Preserve the existing:
+- Application name and identity.
+- UI design, navigation and visual appearance.
+- Frontend pages and components.
+- Backend architecture and API structure.
+- SQLite database and existing records.
+- Existing features that are already working correctly.
+- Existing engineering calculations unless they contain a verified error.
+
+Modify only the parts that require correction. If database schema changes are necessary, create proper migrations and preserve existing user data.
+
+---
+
+# PART 1 — CRITICAL ENGINEERING CORRECTIONS
+
+## ISSUE 1: Incorrect laboratory TS result association
+
+**Affected file:**
+`backend/api/routes/generation.ts`
+
+### Problem
+
+The current generation calculation retrieves the latest Total Solids (TS) result from the plant without sufficiently checking whether the laboratory result belongs to the same sludge stream as the generation record.
+
+This can cause the application to use an MBR sludge TS result to calculate the dry-solids generation of DAF sludge, or vice versa.
+
+Different sludge streams can have different physical and chemical characteristics.
+
+### Required solution
+
+Implement proper laboratory sample matching.
+
+Before using a TS result for a generation calculation, verify:
+
+1. Same plant ID.
+2. Same sludge stream ID.
+3. Correct sample type and measurement basis.
+4. Laboratory result is valid and verified, where verification is supported.
+5. Sample date is relevant to the generation reporting period.
+6. The sample is not superseded or invalidated.
+
+Do not automatically select the latest TS value from the entire plant.
+
+If a matching TS result is unavailable:
+
+- Do not calculate dry-solids generation.
+- Return a null result.
+- Show the missing input.
+- Display a clear message such as:
+
+"Dry-solids generation unavailable. A verified TS result for this sludge stream and reporting period is required."
+
+Allow an authorised operator to select a different sample only through an explicit, auditable override. Record the selected sample and the reason for the override.
+
+### Expected behaviour
+
+Example:
+
+DAF sludge:
+- Wet sludge volume: 7,000 L.
+- DAF TS result: 12%.
+
+MBR sludge:
+- MBR TS result: 18%.
+
+The application must never use the MBR TS result to calculate DAF dry solids.
+
+Each stream must use its own eligible laboratory result.
+
+Add automated tests for cross-stream contamination, old samples, unverified results and missing TS data.
+
+---
+
+## ISSUE 2: Incorrect sludge density selection
+
+**Affected file:**
+`backend/api/routes/generation.ts`
+
+### Problem
+
+The current implementation searches the daily events for a density measurement without sufficiently restricting the search to the relevant sludge stream and event type.
+
+A density value from an MBR transfer event could therefore be used to calculate the wet mass of DAF sludge.
+
+### Required solution
+
+Density must be associated with:
+
+- Plant.
+- Sludge stream.
+- Relevant sludge batch or measurement event.
+- Measurement date.
+- Measurement method.
+- Measurement unit.
+- Verification status.
+
+Use a density measurement only when it is applicable to the exact sludge volume or batch being converted.
+
+If there is no eligible density measurement:
+
+- Do not invent a density.
+- Do not borrow density from another stream.
+- Do not calculate wet mass from volume alone.
+- Show wet volume separately.
+- Mark wet mass as unavailable.
+
+If an approved density assumption is used, clearly distinguish it from a measured density and include its source and assumption in calculation provenance.
+
+### Expected behaviour
+
+DAF density must not be borrowed from MBR.
+
+A missing density value must not prevent the application from displaying a valid measured sludge volume.
+
+Add tests for cross-stream density selection and missing density.
+
+---
+
+## ISSUE 3: TSS mass balance silently assumes equal flows
+
+**Affected files:**
+
+`backend/services/calculations/engineeringCalculations.ts`
+
+`backend/api/routes/generation.ts`
+
+### Problem
+
+The current TSS mass balance uses influent flow as the effluent flow when effluent flow is missing.
+
+This is an implicit equal-flow assumption.
+
+It can produce a numerical result that looks measured even though one of the necessary flow measurements is unavailable.
+
+### Required solution
+
+The TSS mass balance must use:
+
+Influent TSS load:
+
+TSS load (kg/day) = Influent flow (m³/day) × Influent TSS (mg/L) / 1000
+
+Effluent TSS load:
+
+TSS load (kg/day) = Effluent flow (m³/day) × Effluent TSS (mg/L) / 1000
+
+Net TSS removal:
+
+Net TSS removal (kg/day) = Influent TSS load − Effluent TSS load
+
+Net TSS removal intensity:
+
+Net TSS removal (kg/m³) = Net TSS removal (kg/day) / Influent flow (m³/day)
+
+Require actual influent and effluent flow values for the normal confirmed calculation.
+
+If effluent flow is unavailable:
+
+- Return an unavailable result by default.
+- List the missing effluent flow.
+- Do not silently substitute influent flow.
+
+If the application supports an equal-flow assumption, it must be an explicit user-selected calculation scenario.
+
+When the assumption is selected:
+- Display an "Assumed equal influent and effluent flow" label.
+- Show the assumed value.
+- Include the assumption in calculation provenance.
+- Mark the result as estimated or provisional, not confirmed.
+
+### Important engineering distinction
+
+TSS removal is an analytical indicator of wastewater suspended-solids removal.
+
+It is NOT automatically equal to total sludge generation.
+
+Do not combine TSS removal, chemical precipitation, biological biomass production and internal tank accumulation into one value without a properly defined mass balance.
+
+Add tests for missing flows, unequal flows, zero flows, negative values and explicit equal-flow assumptions.
+
+---
+
+## ISSUE 4: Wastewater mass and wastewater volume are incorrectly interchangeable
+
+**Affected file:**
+
+`backend/services/calculations/engineeringCalculations.ts`
+
+Function:
+
+`calculateDrySolidsIntensity()`
+
+### Problem
+
+The current function allows wastewater mass in tonnes to act as a fallback for wastewater volume in m³.
+
+Mass and volume are different physical quantities.
+
+One tonne of wastewater is not universally equivalent to one cubic metre unless a suitable density assumption is explicitly applied.
+
+### Required solution
+
+Remove the silent substitution:
+
+`wastewaterMassTonnes` must never be treated directly as `wastewaterVolumeM3`.
+
+Use one of the following valid approaches:
+
+**Option A — Measured wastewater volume**
+
+Use the actual recorded wastewater volume in m³.
+
+**Option B — Measured wastewater mass and verified density**
+
+Calculate volume only when a valid wastewater density is supplied:
+
+Wastewater volume (m³) = Wastewater mass (kg) / Wastewater density (kg/m³)
+
+If neither route is available, return an unavailable calculation.
+
+Show the actual measurement basis and any conversion assumption.
+
+Update the formula version and test cases.
+
+---
+
+## ISSUE 5: Volume reduction does not enforce stage continuity
+
+**Affected file:**
+
+`backend/services/calculations/engineeringCalculations.ts`
+
+Function:
+
+`calculateVolumeReduction()`
+
+### Problem
+
+The current function checks whether each stage's output volume is smaller than its input volume, but it does not ensure that the next stage starts with the previous stage's final volume.
+
+This can create an invalid batch history.
+
+Example:
+
+Original batch: 1,000 L.
+
+Thickening:
+- Before: 1,000 L.
+- After: 600 L.
+
+Dewatering:
+- Before: 900 L.
+- After: 300 L.
+
+This is inconsistent because 300 L of unexplained volume has appeared between stages.
+
+### Required solution
+
+Enforce continuous batch tracking.
+
+For a sequential batch:
+
+Stage 1 before volume = Original batch volume.
+
+Stage 2 before volume = Stage 1 after volume.
+
+Stage 3 before volume = Stage 2 after volume.
+
+Continue for all subsequent stages.
+
+Reject inconsistent stage inputs unless an explicit adjustment, addition, mixing, split or measurement correction event explains the difference.
+
+If a batch is split into multiple streams, model the split explicitly rather than pretending it is a continuous single stream.
+
+Support a configurable measurement tolerance. Record the tolerance and reason for any accepted discrepancy.
+
+### Required calculations
+
+Stage reduction:
+
+Stage reduction (%) = ((Before volume − After volume) / Before volume) × 100
+
+Overall reduction:
+
+Overall reduction (%) = ((Original volume − Final volume) / Original volume) × 100
+
+Only calculate these for comparable measurements from the same batch.
+
+### Dry-solids balance correction
+
+The current calculation estimates the difference between dry solids before and after a stage.
+
+This difference must NOT automatically be labelled as measured solids in filtrate or solids lost.
+
+Use wording such as:
+
+"Unaccounted dry-solids difference — separated-liquid solids not measured."
+
+Only calculate separated-liquid dry-solids mass when its actual flow/volume and solids concentration are measured.
+
+Do not claim that volume reduction proves contaminant removal.
+
+Add tests for continuity, invalid jumps, explicit adjustments, batch splitting and missing TS data.
+
+---
+
+## ISSUE 6: Disposal dispatch can close despite quantity discrepancy
+
+**Affected file:**
+
+`backend/api/routes/complianceAndDisposal.ts`
+
+### Problem
+
+The application can identify a dispatch quantity discrepancy and set its status to `discrepancy_review`.
+
+However, the disposal-evidence route does not sufficiently prevent closure while that discrepancy remains unresolved.
+
+It also needs stronger evidence validation.
+
+### Required solution
+
+Implement a controlled disposal closure workflow.
+
+A dispatch must follow a state sequence similar to:
+
+1. Draft.
+2. Dispatched.
+3. Received.
+4. Discrepancy review, if applicable.
+5. Discrepancy resolved.
+6. Evidence submitted.
+7. Evidence verified.
+8. Closed.
+
+Do not allow a dispatch to be closed if:
+
+- Received quantity is missing.
+- Received quantity differs from dispatched quantity beyond the configured tolerance.
+- A discrepancy has not been reviewed and resolved.
+- Required evidence is missing.
+- Required verification has not been completed.
+- The evidence is invalid or belongs to another dispatch.
+
+### Evidence requirements
+
+Support relevant evidence records such as:
+
+- Weighment receipt.
+- Applicable transport/manifest documentation.
+- Disposal certificate.
+- Utilisation certificate, where applicable.
+- Receiving facility details.
+- Authorised transporter details.
+- Verification person and date.
+
+Do not assume that every dispatch requires every evidence type. Evidence requirements must depend on the applicable waste category, route and authorisation.
+
+A certificate number alone must not be treated as proof that an attachment was uploaded or verified.
+
+If an attachment is required:
+- Verify that the attachment exists.
+- Verify that it is linked to the correct dispatch.
+- Store the verification status.
+- Record who verified it and when.
+
+### Discrepancy handling
+
+If dispatched quantity = 1,000 kg and received quantity = 970 kg:
+
+- Mark discrepancy review.
+- Display a 30 kg difference.
+- Require an explanation.
+- Allow an authorised person to resolve the discrepancy.
+- Record the resolution reason and evidence.
+- Do not silently change the original dispatched quantity.
+
+Maintain an auditable history of all status changes.
+
+Use database transactions for related status and evidence changes.
+
+Add tests proving that unresolved dispatches cannot close.
+
+---
+
+## ISSUE 7: Technology comparison does not perform actual weighted ranking
+
+**Affected file:**
+
+`backend/api/routes/technologyAndReports.ts`
+
+### Problem
+
+The current application stores comparison criteria weights, but the presence of quotations and operating-cost records is not sufficient to prove that a genuine weighted technology ranking has been calculated.
+
+Do not display "Ranking Valid" merely because input records exist.
+
+### Required solution
+
+Implement a transparent and explainable multi-criteria comparison system.
+
+Compare technologies using:
+
+1. Technical feasibility.
+2. Capital cost (CAPEX).
+3. Operating cost (OPEX).
+4. Environmental compliance and impact.
+5. Operational suitability.
+
+Potential technologies include:
+
+- Filter press.
+- Belt filter press.
+- Centrifuge.
+- Solar drying.
+- Mechanical/thermal drying.
+- Thickening and conditioning alternatives.
+
+### Weighting
+
+Allow configurable weights.
+
+All active criterion weights must add up to 100%.
+
+Validate that weights are non-negative and that required criteria have a valid weight.
+
+### Scoring
+
+Use a documented scoring scale, for example 1–5.
+
+For criteria where a higher score is better:
+
+Normalised score = (Score − Minimum score) / (Maximum score − Minimum score)
+
+For criteria where a lower value is better, such as cost:
+
+Normalised score = (Maximum value − Actual value) / (Maximum value − Minimum value)
+
+Weighted score = Sum of (Normalised criterion score × Criterion weight)
+
+Document the scoring method and assumptions.
+
+Do not mix monetary values, environmental measurements and subjective ratings without a defined normalisation method.
+
+### Missing information
+
+If important technical, cost or environmental information is missing:
+
+- Show the missing fields.
+- Mark the comparison incomplete.
+- Do not rank that technology as a confirmed winner.
+- Do not invent vendor prices or performance values.
+
+Distinguish:
+
+- Data incomplete.
+- Data complete.
+- Preliminary comparison.
+- Engineering evaluation pending.
+- Validated comparison.
+
+A preliminary score must not be presented as a final engineering recommendation.
+
+### Cost calculations
+
+Annual operating cost:
+
+Energy + Chemicals + Labour + Maintenance + Disposal.
+
+Cost per tonne of dry solids:
+
+Relevant annual cost / Dry solids processed (tonnes/year).
+
+Only calculate cost per tonne when reliable dry-solids throughput is available.
+
+Show CAPEX separately from annual OPEX.
+
+Payback calculations must require adequate baseline cost, investment cost and savings data.
+
+Add unit tests for weights, normalisation, missing criteria, ties and incomplete data.
+
+---
+
+# PART 2 — ADDITIONAL ENGINEERING SAFEGUARDS
+
+## ISSUE 8: Troubleshooting thresholds must be configurable
+
+**Affected file:**
+
+`backend/services/troubleshooting/rulesEngine.ts`
+
+### Problem
+
+Some thresholds are hardcoded, including cake-moisture and settling-related thresholds.
+
+Different plants and sludge streams have different operating conditions.
+
+### Required solution
+
+Move thresholds into configurable plant/stream settings.
+
+Examples:
+
+- Cake moisture operating threshold.
+- Settling test warning range.
+- Settling test critical range.
+- Dewatering performance target.
+- Storage capacity warning percentage.
+- Storage age warning period.
+
+Every threshold must contain:
+- Plant ID.
+- Relevant stream or process stage.
+- Parameter and unit.
+- Lower/upper limit, as applicable.
+- Severity.
+- Source or justification.
+- Effective date.
+- Configured-by information.
+
+Do not impose a universal operating limit without evidence.
+
+### Troubleshooting behaviour
+
+The system should generate:
+- Observation.
+- Potential causes.
+- Suggested investigation.
+- Required measurements.
+- Corrective action record.
+- Before/after result comparison.
+
+Use phrases such as "possible cause" and "investigate" rather than claiming an unverified diagnosis.
+
+Do not automatically recommend a chemical dose or machine setting.
+
+---
+
+## ISSUE 9: MBR transfer scenario must be stream-specific
+
+**Affected file:**
+
+`backend/api/routes/generation.ts`
+
+### Problem
+
+The optional MBR scenario can include transfer events more broadly than the selected MBR stream.
+
+### Required solution
+
+Only include the specific eligible MBR transfer records when the user explicitly enables the MBR scenario.
+
+Do not include transfers from other sludge streams.
+
+Keep these event types separate:
+
+- Newly generated sludge.
+- Provisional generation.
+- Withdrawal.
+- Internal transfer.
+- Accumulation.
+- Storage.
+- Dispatch.
+- Disposal.
+
+A transfer must never become new sludge generation by default.
+
+If the user activates an analytical scenario to examine a possible MBR generation interpretation, label it clearly as a scenario and retain the original transfer classification.
+
+---
+
+## ISSUE 10: Audit log wording and reliability
+
+### Problem
+
+Application-level audit records are present, but they should not be represented as cryptographically tamper-proof records.
+
+### Required solution
+
+Use accurate wording:
+
+"Application-level audit trail."
+
+Record:
+- Record ID.
+- Record type.
+- Previous value.
+- New value.
+- Action.
+- User/operator.
+- Date/time.
+- Reason for edit.
+- Related batch or dispatch.
+
+Do not claim tamper-proof or immutable audit records unless a suitable technical mechanism is actually implemented and independently verified.
+
+Do not allow ordinary users to silently erase or overwrite historical operational records.
+
+---
+
+## ISSUE 11: Localhost security
+
+**Affected files:**
+
+`server.ts`
+
+`start_app.bat`
+
+### Problem
+
+The server configuration should make local-only operation the safe default.
+
+### Required solution
+
+The default server bind address must be:
+
+`127.0.0.1`
+
+Do not expose the local application to a public network by default.
+
+Configure CORS to allow only the local frontend origin required by the application.
+
+Do not use unrestricted wildcard origins for a locally operated application.
+
+Validate API inputs and reject invalid data.
+
+Keep secrets and environment configuration outside source code.
+
+Ensure that the Windows startup script and backend server configuration agree on the same localhost-only behaviour.
+
+---
+
+# PART 3 — PRESERVE THE CORE APPLICATION REQUIREMENTS
+
+Do not remove or simplify the following modules.
+
+All must remain connected to the same plant, stream, batch and operational records.
+
+## Module 1: Sludge Generation Tracking
+
+Must prominently show:
+
+- Wastewater treated.
+- Newly generated sludge.
+- Provisional sludge quantity.
+- Internal sludge transfers.
+- Sludge withdrawal.
+- Accumulation.
+- Wet sludge volume.
+- Wet sludge mass, where measurable.
+- Dry-solids mass, where measurable.
+- Wet sludge volume intensity (L/m³).
+- Dry-solids intensity (kg DS/m³).
+- TSS mass-balance indicator, when inputs exist.
+
+Do not combine all event types into one generation figure.
+
+Show calculation method, units, sample links, assumptions, data quality and missing inputs.
+
+## Module 2: Sludge Characterisation
+
+Preserve:
+
+- Direct lab-result entry.
+- Raw measurement entry.
+- Moisture and TS calculation.
+- Settling test records.
+- Dewaterability test records.
+- Chemical and physical properties.
+- Sample ID, stream, batch, date, laboratory and method.
+
+Do not treat wastewater COD/TSS as sludge-cake properties.
+
+Do not treat a settling-volume result as TSS concentration.
+
+## Module 3: Handling Performance and Troubleshooting
+
+Preserve thickening, dewatering and drying records.
+
+Capture:
+- Process stage.
+- Equipment.
+- Sludge stream/batch.
+- Operator observation.
+- Measurements.
+- Potential cause.
+- Corrective action.
+- Result after action.
+
+## Module 4: Volume Reduction and Safe Handling
+
+Preserve batch-wise and stage-wise volume reduction.
+
+Require batch continuity.
+
+Track separated liquid and dry-solids information where measured.
+
+Do not claim that reduced volume means reduced contaminant mass or safe sludge.
+
+## Module 5: Environmental Compliance and Disposal
+
+Preserve:
+- Waste classification evidence.
+- Storage records.
+- Storage inspection.
+- Leakage and leachate observations.
+- Odour observations.
+- Authorisation and validity tracking.
+- Transporter and destination details.
+- Dispatch/receipt records.
+- Disposal evidence.
+
+The application is a compliance-support and traceability tool. It must not claim to certify legal compliance.
+
+Do not classify every ETP sludge as hazardous automatically.
+
+## Module 6: Technology Comparison and Decision Support
+
+Preserve technology comparisons and cost records.
+
+Display evidence, assumptions, missing information and comparison status.
+
+Do not recommend a final technology without sufficient plant-specific data.
+
+---
+
+# PART 4 — CORRECT REGULATORY DOCUMENTATION
+
+**Affected file:**
+
+`docs/11_Compliance_and_Regulatory_References.md`
+
+Review and correct the legal descriptions of the following notifications:
+
+1. G.S.R. 177(E), 12 March 2024.
+2. G.S.R. 438(E), 1 July 2025.
+3. G.S.R. 636(E), 16 July 2026.
+
+The current document contains inaccurate or misleading descriptions.
+
+### Required correction
+
+Use official Gazette or government sources to verify:
+
+- Exact notification title.
+- Notification number.
+- Publication date.
+- Effective date.
+- Exact provisions amended.
+- Applicability to the relevant waste category.
+- Official source URL.
+
+Do not infer that an amendment applies to all industrial ETP sludge.
+
+In particular:
+- Do not describe G.S.R. 438(E), 2025 as contaminated-sites rules.
+- Correct the description of G.S.R. 177(E), 2024; it is not the notification that introduces the entire used-oil EPR framework.
+- Describe G.S.R. 636(E), 2026 narrowly and accurately. Do not interpret a specific brine-sludge schedule amendment as a general exemption for industrial sludge.
+
+Also review references to:
+- Environment (Protection) Act, 1986.
+- Environment (Protection) Rules, 1986.
+- Water (Prevention and Control of Pollution) Act, 1974.
+- Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016 and amendments.
+- Relevant KSPCB consent and authorisation conditions.
+
+### Important safeguards
+
+Do not hardcode a universal storage period for every waste stream.
+
+Make legal requirements configurable by:
+- Waste category.
+- Applicable rule.
+- Plant authorisation.
+- Consent condition.
+- Effective date.
+- Verified source.
+
+Clearly mark plant-specific legal conditions as "Awaiting document verification" until the actual consent/authorisation documents are entered and reviewed.
+
+The system must not make legal determinations from an unverified assumption.
+
+---
+
+# PART 5 — DATABASE AND DATA INTEGRITY
+
+Inspect the SQLite database schema and migrations.
+
+Ensure proper relationships between:
+
+- Plant.
+- ETP configuration.
+- Treatment stage.
+- Sludge stream.
+- Generation event.
+- Sludge batch.
+- Laboratory sample.
+- Laboratory result.
+- Handling stage.
+- Storage movement.
+- Dispatch.
+- Receiving facility.
+- Disposal evidence.
+- Technology comparison.
+- Audit record.
+
+### Required safeguards
+
+1. Use foreign keys where appropriate.
+2. Enable SQLite foreign-key enforcement.
+3. Use transactions for multi-record operations.
+4. Prevent invalid cross-plant relationships.
+5. Prevent a laboratory result from being attached to the wrong sludge stream.
+6. Preserve historical records when settings change.
+7. Store units with measurements.
+8. Validate dates and numeric ranges.
+9. Prevent duplicate records where a unique business key is required.
+10. Keep audit records associated with the correct entity.
+
+Do not delete existing records while correcting the database.
+
+If migrations are required:
+- Create a new numbered migration.
+- Preserve old records.
+- Provide a safe rollback or recovery strategy where feasible.
+- Test migration using a copy of the existing database.
+
+---
+
+# PART 6 — USER INTERFACE IMPROVEMENTS
+
+Preserve the current industrial visual design.
+
+Do not redesign the application unnecessarily.
+
+Improve only where engineering information is unclear.
+
+### Required UI behaviour
+
+Use consistent status labels:
+
+- Confirmed.
+- Provisional.
+- Estimated.
+- Unavailable.
+- Awaiting verification.
+- Discrepancy review.
+- Closed.
+
+Every calculated result should allow the user to inspect:
+- Formula.
+- Inputs.
+- Units.
+- Calculation date.
+- Data source.
+- Assumptions.
+- Missing inputs.
+- Warnings.
+- Data quality status.
+
+Do not display a numerical result without identifying its calculation basis.
+
+Where a calculation is unavailable, show why rather than displaying zero.
+
+Do not confuse:
+- Zero quantity.
+- Missing quantity.
+- Not measured.
+- Not applicable.
+
+Preserve responsive layouts and existing navigation.
+
+---
+
+# PART 7 — REQUIRED AUTOMATED TESTS
+
+Create or update unit and integration tests for every correction.
+
+### Generation tests
+
+1. DAF TS must not be taken from MBR.
+2. MBR TS must not be taken from DAF.
+3. Density must be stream-specific.
+4. Missing density must not produce invented mass.
+5. MBR transfer must not automatically count as generation.
+6. Explicit MBR scenario must only include the selected MBR stream.
+7. Missing effluent flow must not silently use influent flow.
+8. Equal-flow assumption must be explicit.
+9. Missing wastewater volume must not use wastewater mass as volume.
+
+### Characterisation tests
+
+1. Direct TS result entry.
+2. Raw moisture measurement calculation.
+3. Raw TS calculation.
+4. Invalid measurement rejection.
+5. Sample-to-stream association.
+6. Missing sample handling.
+7. Unverified result handling.
+
+### Volume reduction tests
+
+1. Valid sequential stages.
+2. Invalid stage continuity.
+3. Explicit volume adjustment.
+4. Batch split handling.
+5. Zero and negative values.
+6. Correct stage reduction.
+7. Correct overall reduction.
+8. Missing solids measurements.
+9. Unaccounted dry-solids difference must not be presented as measured filtrate solids.
+
+### Disposal tests
+
+1. Normal dispatch and receipt.
+2. Quantity discrepancy.
+3. Unresolved discrepancy blocks closure.
+4. Resolved discrepancy allows the next eligible step.
+5. Missing evidence blocks closure.
+6. Missing verification blocks closure.
+7. Evidence linked to another dispatch is rejected.
+8. Audit history is recorded.
+
+### Technology tests
+
+1. Weights total 100%.
+2. Invalid weights are rejected.
+3. Higher-is-better normalisation.
+4. Lower-is-better normalisation.
+5. Missing criteria.
+6. Incomplete comparison cannot claim a valid ranking.
+7. CAPEX and OPEX remain separate.
+8. Cost per tonne DS requires valid dry-solids throughput.
+
+### General application tests
+
+1. Existing records remain available.
+2. Existing navigation works.
+3. Existing API endpoints continue working unless intentionally corrected.
+4. Database migrations succeed.
+5. Localhost startup works.
+6. Invalid API data is rejected.
+7. All existing tests are reviewed and updated.
+
+Do not delete tests simply to make the test suite pass.
+
+---
+
+# PART 8 — VALIDATION WITH THE EXISTING DEMONSTRATION DATA
+
+Retain the existing demonstration plant data for testing.
+
+Plant context:
+- Example industry: Provit Foods Pvt. Ltd.
+- ETP design capacity: 400 KLD.
+- Expandable capacity: 600 KLD.
+
+### 7 November 2026
+
+- Wastewater treated: 195,100 L = 195.1 m³.
+- DAF sludge recorded: 7,000 L.
+- MBR sludge transferred to pit: 6,000 L.
+- Equalization tank remaining: approximately 30,000 L.
+- Aeration settling reading: 940 mL/L.
+
+### 8 November 2026
+
+- Wastewater treated: 194,300 L = 194.3 m³.
+- DAF sludge recorded: 7,100 L.
+- MBR sludge transferred to pit: 6,000 L.
+- Equalization tank remaining: approximately 30,000 L.
+- Aeration settling reading: 950 mL/L.
+
+### Expected provisional wet-volume ratios
+
+7 November:
+
+7,000 / 195.1 = approximately 35.88 L/m³.
+
+8 November:
+
+7,100 / 194.3 = approximately 36.54 L/m³.
+
+These are DAF recorded wet-volume ratios only.
+
+Do not automatically add the 6,000 L MBR transfers to new sludge generation.
+
+Do not include the equalization tank's remaining 30,000 L in daily generation.
+
+Do not treat 940 or 950 mL/L as TSS mg/L.
+
+The DAF reading semantics and MBR transfer history remain subject to expert confirmation.
+
+### Important missing measurements
+
+Do not invent:
+- Sludge moisture.
+- Total solids.
+- Sludge density.
+- Influent TSS.
+- Effluent TSS.
+- Sludge dry mass.
+- Chemical sludge contribution.
+- Actual sludge generation from the MBR stream.
+
+The application must clearly show unavailable calculations when these measurements are missing.
+
+---
+
+# PART 9 — EXECUTION AND FINAL REPORT
+
+Work in the following order:
+
+1. Inspect the current code and database.
+2. Identify all affected functions and API routes.
+3. Implement the engineering corrections.
+4. Implement necessary database migrations.
+5. Update frontend validation and status displays.
+6. Correct regulatory documentation.
+7. Update existing tests.
+8. Add missing tests.
+9. Run the complete test suite.
+10. Run the TypeScript build.
+11. Verify the Windows local startup scripts.
+12. Check that existing records remain intact.
+13. Review all six modules for regressions.
+
+Do not stop after changing the frontend. The backend calculations and database rules must also be corrected.
+
+Do not claim that tests pass unless they were actually executed successfully.
+
+Do not replace a failed test with a skipped test merely to achieve a green test report.
+
+### Final report required
+
+After completing the changes, provide:
+
+**A. Corrections completed**
+- List every issue fixed.
+- Name the files changed.
+- Explain the engineering correction.
+
+**B. Database changes**
+- List migrations.
+- Explain how existing records were preserved.
+
+**C. Test results**
+- Unit tests.
+- Integration tests.
+- Build result.
+- Any tests that failed or could not run.
+
+**D. Remaining limitations**
+- Missing industrial data.
+- Unverified regulatory documents.
+- Assumptions still requiring expert confirmation.
+
+**E. Demonstration readiness**
+Classify each module as:
+- Ready for internal demonstration.
+- Requires data verification.
+- Requires engineering correction.
+- Not ready.
+
+### FINAL INSTRUCTION
+
+The goal is not to make the application appear more complete.
+
+The goal is to make its engineering calculations, data relationships, traceability, disposal workflow and technology comparisons correct, explainable and reliable.
+
+Preserve the existing application. Fix the actual problems. Test the changes. Never invent industrial measurements or regulatory requirements.

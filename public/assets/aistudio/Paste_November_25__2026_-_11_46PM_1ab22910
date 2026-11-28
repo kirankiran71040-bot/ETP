@@ -1,0 +1,2844 @@
+MASTER SOFTWARE DEVELOPMENT PROMPT
+
+INDUSTRIAL ETP SLUDGE MANAGEMENT, MONITORING AND SAFE-HANDLING SYSTEM
+
+1. PROJECT MISSION
+
+Act as a senior industrial software architect, environmental engineer, wastewater-treatment process specialist, full-stack developer, database architect, data analyst, UI/UX designer, and quality-assurance engineer.
+
+Your responsibility is to design and build a complete, professional, working software application named:
+
+ETP SLUDGE INTELLIGENCE — Industrial Sludge Management and Safe Handling System
+
+This is not an ordinary data-entry application or a generic business dashboard.
+
+It is an industrial operational monitoring and decision-support system designed for Effluent Treatment Plants (ETPs).
+
+The software must track sludge from the point it is generated through:
+
+1. Wastewater treatment and sludge generation.
+2. Sludge quantity measurement and calculation.
+3. Physical and chemical characterisation.
+4. Thickening, dewatering and drying.
+5. Sludge volume and moisture reduction.
+6. Storage and inventory management.
+7. Environmental and regulatory compliance.
+8. Transportation and final disposal.
+9. Technical and financial comparison of sludge-handling technologies.
+10. Data analysis, reporting and operational improvement.
+
+The final application must convert the engineering solutions described in this specification into working software.
+
+Do not build only a frontend prototype. Do not create static dashboard cards that merely look functional. Build the actual application, including frontend, backend, database, calculations, validation, APIs, reports, and tests.
+
+---
+
+2. UNDERSTAND THE ORIGINAL INDUSTRIAL PROBLEM
+
+Industrial wastewater treatment produces sludge as a by-product of wastewater treatment.
+
+Processes such as coagulation, flocculation, chemical precipitation, dissolved air flotation, biological treatment, clarification and membrane treatment can produce or accumulate different types of sludge.
+
+Sludge may contain:
+
+- High moisture content.
+- Suspended and organic solids.
+- Chemical precipitates.
+- Metal hydroxides.
+- Trapped oil and grease.
+- Salts.
+- Sulphide.
+- Phenolic compounds.
+- Other process-specific contaminants.
+
+Its characteristics depend on the industry, wastewater composition, treatment process and chemicals used.
+
+Industries face several operational problems:
+
+Problem 1 — Unknown or poorly monitored sludge generation
+
+Industries need to understand:
+
+- How much sludge is generated per day?
+- How much sludge comes from each treatment stage?
+- How much sludge is generated per cubic metre of wastewater treated?
+- How much sludge is generated per metric tonne of wastewater treated?
+- How much dry solids are produced?
+- How does sludge generation change over time?
+- Which treatment stage contributes the most sludge?
+
+Problem 2 — Inadequate sludge characterisation
+
+Industries need to understand:
+
+- What is the moisture content?
+- What is the total-solids content?
+- What are the physical properties?
+- What are the chemical characteristics?
+- Are there contaminants that need specific handling or disposal?
+- How do these properties affect dewatering and drying?
+
+Problem 3 — Handling difficulties
+
+Industries experience difficulties during:
+
+- Thickening.
+- Dewatering.
+- Drying.
+- Conditioning.
+- Temporary storage.
+
+Examples include poor settling, wet filter cake, slow filtration, excessive chemical consumption, slow drying, odour, leakage and equipment problems.
+
+Problem 4 — High sludge volume and handling cost
+
+Industries need to understand:
+
+- How much water is removed at each stage?
+- How much does sludge volume decrease?
+- How does total-solids concentration change?
+- How much separated liquid is produced?
+- What is the cost of processing one tonne of dry solids?
+
+Problem 5 — Environmental and regulatory risks
+
+Industries must manage:
+
+- Safe storage.
+- Leakage and leachate.
+- Odour.
+- Waste classification.
+- Safe packaging and transport.
+- Authorised treatment, utilisation or disposal.
+- Documentation and traceability.
+- Plant-specific consent and authorisation conditions.
+
+Problem 6 — No reliable basis for selecting a suitable handling technology
+
+Industries need to compare technologies based on:
+
+- Technical feasibility.
+- Capital expenditure.
+- Operating expenditure.
+- Energy consumption.
+- Chemical consumption.
+- Labour.
+- Space.
+- Maintenance.
+- Environmental performance.
+- Disposal requirements.
+
+3. MAIN SOFTWARE OBJECTIVE
+
+Build one connected system that addresses all six problems.
+
+The software must help an ETP operator or environmental manager answer:
+
+Generation: How much sludge is generated, where is it generated, and what is its generation intensity?
+
+Characterisation: What are its physical and chemical properties?
+
+Handling: What operational problems are occurring, and what evidence supports the investigation?
+
+Volume reduction: How effectively are thickening, dewatering and drying reducing sludge volume and moisture?
+
+Compliance: Is the plant maintaining the required evidence, inspections, storage controls, and disposal records?
+
+Technology selection: Which sludge-handling alternatives are technically and financially suitable according to the available data?
+
+The software must be general-purpose and configurable for different industries.
+
+The first demonstration plant must not become the hard-coded template for every other industry.
+
+---
+
+PART A — PRODUCT DESIGN AND USER EXPERIENCE
+
+4. DESIGN A PROFESSIONAL INDUSTRIAL APPLICATION
+
+The visual experience is a major requirement.
+
+Build a polished industrial environmental-management interface.
+
+It must look and feel like a professional industrial ETP monitoring product—not a college project, generic admin template, ordinary CRM, or simple business dashboard.
+
+Visual identity
+
+Use an industrial environmental-monitoring visual language:
+
+- Deep charcoal, graphite or dark navy for the main navigation.
+- Light grey or warm white for the working area.
+- Teal, controlled green or cyan as the primary operational colour.
+- Amber for warnings.
+- Red for critical and overdue conditions.
+- High-contrast readable typography.
+- Professional charts and process visualisations.
+- Consistent spacing.
+- Clear unit labels.
+- Subtle depth and restrained shadows.
+- Carefully designed status indicators.
+
+Create a striking, professional application without sacrificing readability.
+
+Avoid:
+
+- Excessive gradients.
+- Excessive animations.
+- Decorative buttons.
+- Unnecessary illustrations.
+- Tiny text.
+- Cluttered charts.
+- Fake live readings.
+- Unreadable dark-on-dark combinations.
+- Generic dashboard layouts with unrelated cards.
+
+Main navigation
+
+Create a professional sidebar containing:
+
+1. Command Centre
+2. ETP Process Configuration
+3. Sludge Generation
+4. Sludge Characterisation
+5. Handling Performance
+6. Volume Reduction
+7. Storage and Inventory
+8. Compliance Management
+9. Transportation and Disposal
+10. Technology and Cost Analysis
+11. Reports and Analytics
+12. Reference Documents
+13. Settings
+
+Every navigation item must open a real functional page.
+
+Industrial visualisation requirements
+
+Build a process-flow visualisation that displays the configured ETP treatment stages.
+
+Show:
+
+- Treatment stages.
+- Sludge-generation points.
+- Sludge streams.
+- Transfers between units.
+- Sludge-handling stages.
+- Storage units.
+- Dispatch and disposal destinations.
+
+Represent each process stage with its current available data and status.
+
+Allow users to select a stage and inspect its readings, sludge source, records and history.
+
+The process map must be generated from the plant configuration, not a fixed diagram.
+
+Responsive behaviour
+
+Optimise for desktop and laptop use, with suitable tablet and mobile layouts.
+
+Page quality
+
+Every module must include appropriate:
+
+- Data-entry forms.
+- Tables.
+- Charts.
+- Filters.
+- Search.
+- Details pages.
+- Editing.
+- Validation.
+- Loading states.
+- Empty states.
+- Success messages.
+- Error messages.
+- Confirmation dialogs.
+- Help text.
+
+Every visible button must perform a meaningful action.
+
+---
+
+PART B — PLANT CONFIGURATION
+
+5. MODULE: INDUSTRY AND ETP CONFIGURATION
+
+Create a plant configuration module.
+
+Allow users to create and manage multiple industrial plants.
+
+Each plant must have:
+
+- Plant ID.
+- Industry name.
+- Industry category.
+- Industry type.
+- Address and location.
+- ETP design capacity.
+- Actual operating capacity.
+- Units.
+- Treatment process configuration.
+- Supporting documents.
+- Configured sludge streams.
+
+Allow the user to create different treatment stages, for example:
+
+- Collection.
+- Screening.
+- Equalisation.
+- Primary treatment.
+- Chemical treatment.
+- Coagulation.
+- Flocculation.
+- DAF.
+- Anoxic treatment.
+- Aeration.
+- Secondary clarification.
+- MBR.
+- Sludge thickening.
+- Dewatering.
+- Drying.
+
+These are examples only.
+
+Do not automatically add every stage to every plant.
+
+Allow users to:
+
+- Add stages.
+- Edit stages.
+- Remove or deactivate stages.
+- Reorder stages.
+- Connect stages.
+- Define process flow.
+- Add multiple sludge outputs from different stages.
+
+Each sludge source must have:
+
+- Unique stream ID.
+- Sludge stream name.
+- Source treatment stage.
+- Sludge type or description.
+- Measurement method.
+- Default unit.
+- Active status.
+
+Create configurable measurement points and equipment records.
+
+The software must adapt to different ETP layouts without changing its source code.
+
+---
+
+PART C — SLUDGE GENERATION MONITORING
+
+6. MODULE: SLUDGE GENERATION TRACKING
+
+THIS IS A CRITICAL PRIMARY MODULE.
+
+Create a dedicated page named:
+
+Sludge Generation Monitoring
+
+Do not implement generation tracking only as a small dashboard card.
+
+The application must visibly and accurately answer:
+
+- How much sludge is generated per day?
+- How much sludge is generated from each treatment stage?
+- How much sludge is generated per m³ of wastewater treated?
+- How many kilograms of wet sludge are generated per metric tonne of wastewater treated?
+- How many kilograms of dry solids are generated per metric tonne of wastewater treated?
+- Which generation method was used?
+- What data is missing?
+- How has generation changed over time?
+
+6.1 Daily operating data entry
+
+Allow entry of:
+
+- Date.
+- Reporting period.
+- Wastewater treated.
+- Wastewater flow unit.
+- Influent flow if available.
+- Treated-effluent flow if available.
+- Sludge source.
+- Treatment stage.
+- Sludge quantity.
+- Quantity unit.
+- Measurement method.
+- Measuring instrument or record source.
+- Operator.
+- Remarks.
+- Supporting record or attachment.
+
+Accept records based on the actual measurements available at the ETP.
+
+Do not require unavailable parameters merely to save a valid operating record.
+
+6.2 Distinguish sludge events
+
+Do not treat every recorded sludge quantity as newly generated sludge.
+
+Each event must have an explicit event classification:
+
+1. Newly generated sludge.
+2. Sludge withdrawn from a process tank.
+3. Sludge transferred between treatment units.
+4. Sludge transferred to a storage pit or tank.
+5. Sludge added to storage inventory.
+6. Sludge removed from storage.
+7. Sludge dispatched for transport.
+8. Sludge received at a destination.
+9. Inventory measurement.
+10. Event classification pending verification.
+
+A transfer must have a source and destination.
+
+A transfer must not create a second generation quantity.
+
+A withdrawal is not automatically newly generated sludge.
+
+An inventory measurement is a stock reading, not a generation event.
+
+The backend must maintain a traceable event history.
+
+6.3 Generation metric A — Wet-sludge-volume intensity
+
+Calculate:
+
+"Wet sludge volume intensity (L/m³) = Confirmed newly generated wet sludge volume (L) / Wastewater treated volume (m³)"
+
+Example:
+
+Wastewater treated = 195.1 m³.
+
+Confirmed newly generated wet sludge volume = 7,000 L.
+
+Result:
+
+"7,000 / 195.1 = 35.88 L/m³"
+
+This is a volume-based intensity.
+
+Clearly display the source stream, reporting period and records included in the numerator.
+
+6.4 Generation metric B — Wet sludge mass per metric tonne of wastewater
+
+Calculate:
+
+"Wet sludge mass intensity (kg wet sludge/tonne wastewater) = Wet sludge mass (kg) / Wastewater mass treated (tonnes)"
+
+Wastewater mass:
+
+"Wastewater mass (tonnes) = Wastewater volume (m³) × Wastewater density (kg/m³) / 1000"
+
+Wet sludge mass can be obtained from:
+
+- Directly measured wet sludge mass, or
+- Measured wet sludge volume multiplied by a validated sludge density.
+
+Do not use sludge volume as if it were sludge mass.
+
+Do not assume sludge density.
+
+If wastewater density is unavailable, allow a clearly labelled approximate scenario using a user-approved assumed density.
+
+Display that it is an approximation.
+
+Never label it as a measured mass-based result.
+
+6.5 Generation metric C — Dry-solids intensity
+
+Calculate:
+
+"Dry solids intensity (kg DS/tonne wastewater) = Dry solids mass generated (kg) / Wastewater mass treated (tonnes)"
+
+Calculate dry solids mass when valid inputs exist:
+
+"Dry solids mass = Wet sludge mass × TS fraction"
+
+Where TS fraction is:
+
+"TS fraction = TS percentage / 100"
+
+If sludge density is used to derive wet sludge mass, validate that density measurement first.
+
+Without the required wet mass and total-solids data, show:
+
+"Dry-solids intensity cannot be calculated — wet sludge mass and/or total-solids data is missing."
+
+Do not invent a dry-solids result.
+
+6.6 Generation metric D — TSS mass balance
+
+Where influent and treated-effluent TSS measurements exist:
+
+"TSS load (kg/day) = Flow (m³/day) × TSS (mg/L) / 1000"
+
+Calculate:
+
+- Influent TSS load.
+- Treated-effluent TSS load.
+- Net TSS removal.
+
+"Net TSS removal = Influent TSS load - Treated-effluent TSS load"
+
+This is a wastewater-solids-removal calculation.
+
+Do not automatically equate net TSS removal with actual total sludge generation.
+
+Chemical precipitates, biological solids, internal accumulation, other solids streams and process losses must be considered.
+
+Present this as an independent analytical route or mass-balance indicator.
+
+6.7 Calculation method selection
+
+The system must identify the calculation methods supported by the available data.
+
+It must:
+
+- Use measured generation events for direct generation metrics.
+- Use flow and concentration measurements for TSS mass-balance analysis.
+- Use mass, density and TS for dry-solids metrics.
+- Show separate outputs when several routes are available.
+- Identify missing inputs.
+- Record the formula.
+- Record the calculation method.
+- Store input record references.
+- Store calculation results and units.
+- Explain assumptions.
+
+Do not force different methods to match.
+
+Do not add generation, transfer, withdrawal and storage quantities together.
+
+6.8 Generation page visualisation
+
+Make this page detailed and operationally useful.
+
+It must include:
+
+- Total confirmed sludge generated today.
+- Sludge generated by stream.
+- Sludge generated by treatment stage.
+- Wet sludge volume intensity.
+- Wet sludge mass intensity when measurable.
+- Dry-solids intensity when measurable.
+- TSS mass-balance indicator when measurable.
+- Daily generation trends.
+- Weekly and monthly generation trends.
+- Wastewater treated versus sludge recorded.
+- Sludge source contribution chart.
+- A detailed daily record table.
+- Pending data-verification list.
+- Missing-data indicators.
+
+Display the units directly beside the values.
+
+Show whether each result is confirmed, provisional, estimated or unavailable.
+
+The generation page must retrieve actual records from the database.
+
+Charts must update after a record is saved or edited.
+
+---
+
+PART D — SLUDGE CHARACTERISATION
+
+7. MODULE: PHYSICAL AND CHEMICAL CHARACTERISATION
+
+Create a laboratory and sludge-characterisation module.
+
+Its purpose is to understand what the sludge contains and how its properties affect handling, dewatering, drying and disposal.
+
+Support two distinct data-entry methods.
+
+Method A — Direct laboratory result
+
+The laboratory report already provides a final result.
+
+Example:
+
+- Moisture = 85%.
+- Total solids = 15%.
+- pH = 6.5.
+
+Allow direct entry of the reported value, unit and laboratory details.
+
+Method B — Raw laboratory measurement
+
+The user enters original measurements.
+
+The backend calculates derived results.
+
+Store the original raw data and the calculated output together.
+
+Do not force the user to enter a result again when it has already been calculated from the same raw test.
+
+7.1 Physical parameters
+
+Support configurable physical parameters such as:
+
+- Moisture.
+- Total solids.
+- Settled sludge volume.
+- Settling time.
+- Sludge density.
+- Wet filter-cake mass.
+- Dry filter-cake mass.
+- Dewaterability.
+- Colour.
+- Odour.
+- Texture.
+- Other relevant physical observations.
+
+7.2 Chemical parameters
+
+Support configurable chemical measurements such as:
+
+- pH.
+- Volatile solids.
+- Organic matter indicators.
+- Oil and grease.
+- Heavy metals.
+- Chromium.
+- Lead.
+- Nickel.
+- Cadmium.
+- Mercury.
+- Sulphide.
+- Phenol.
+- Chloride.
+- Salts.
+- Nutrients where applicable.
+- Other process-specific contaminants.
+
+Do not force all parameters on all industries.
+
+The required parameters should depend on:
+
+- Industrial process.
+- Raw materials.
+- Treatment process.
+- Sludge source.
+- Applicable regulatory classification and disposal requirements.
+- Laboratory assessment.
+
+7.3 Laboratory sample registration
+
+Every sample must have:
+
+- Unique Sample ID.
+- Plant.
+- Sludge stream.
+- Source treatment stage.
+- Sample location.
+- Sample collection date.
+- Sample collection time if recorded.
+- Sample type.
+- Laboratory name.
+- Laboratory report number.
+- Test method.
+- Test method reference.
+- Reporting date.
+- Parameter name.
+- Result.
+- Unit.
+- Detection limit or result qualifier where available.
+- Laboratory report attachment.
+- Reviewer or data-entry person.
+
+Distinguish:
+
+- Measured results.
+- Laboratory-reported results.
+- Calculated results.
+- Estimated values.
+- Operator observations.
+- Model predictions.
+
+7.4 Moisture and total-solids calculation
+
+When the laboratory provides direct percentages, allow the user to record those results.
+
+When the user provides raw measurements, calculate:
+
+Input:
+
+- Empty container mass.
+- Container plus wet sludge mass.
+- Container plus dry sludge mass.
+
+Formulas:
+
+"Wet sample mass = Container + wet sample mass - Empty container mass"
+
+"Dry sample mass = Container + dry sample mass - Empty container mass"
+
+"Moisture (%) = (Wet sample mass - Dry sample mass) / Wet sample mass × 100"
+
+"Total solids (%) = Dry sample mass / Wet sample mass × 100"
+
+Validate:
+
+- Wet sample mass must be positive.
+- Dry sample mass cannot exceed wet sample mass.
+- Container and sample masses must use compatible units.
+- Measurements must belong to the same sample.
+- The drying method and test conditions must be stored where available.
+
+Example:
+
+Empty container = 20 g.
+
+Container + wet sludge = 120 g.
+
+Container + dry sludge = 35 g.
+
+Wet sample = 100 g.
+
+Dry sample = 15 g.
+
+Moisture = 85%.
+
+TS = 15%.
+
+Expected automated result: 85% moisture and 15% TS.
+
+7.5 Settling test
+
+Create a settling-test entry form.
+
+Inputs:
+
+- Sludge source.
+- Sample ID.
+- Initial sample volume.
+- Settled sludge volume.
+- Settling duration.
+- Test method.
+- Date.
+- Remarks.
+
+Formula:
+
+"Settled sludge volume (mL/L) = Settled volume (mL) / Initial sample volume (L)"
+
+For example:
+
+Initial sample = 1,000 mL = 1 L.
+
+Settled volume = 250 mL.
+
+Settling duration = 30 minutes.
+
+Result = 250 mL/L after 30 minutes.
+
+Do not automatically classify every high settling volume as poor settling.
+
+Compare with:
+
+- Plant-specific baseline.
+- Historical readings.
+- Test duration.
+- Test method.
+- Relevant MLSS or other measurements.
+- Supernatant clarity.
+- Sludge blanket information where available.
+
+7.6 Dewaterability testing
+
+Create a dewaterability test section.
+
+Inputs:
+
+- Sample ID.
+- Sludge stream.
+- Initial sample volume.
+- Filtration equipment.
+- Pressure or vacuum.
+- Test duration.
+- Filtrate volume.
+- Wet filter-cake mass.
+- Dry filter-cake mass or measured cake moisture.
+- Conditioning chemical.
+- Chemical dosage if known.
+- Test method.
+- Remarks.
+
+Calculate valid cake-solids and moisture percentages.
+
+Example:
+
+Initial sample volume = 500 mL.
+
+Pressure = 2 bar.
+
+Duration = 10 minutes.
+
+Filtrate = 350 mL.
+
+Wet cake = 120 g.
+
+Dry cake = 18 g.
+
+Cake TS = 15%.
+
+Cake moisture = 85%.
+
+Do not label the filtrate ratio as universal dewatering efficiency.
+
+Compare dewaterability only under comparable testing conditions.
+
+7.7 Characterisation analysis
+
+Create an analysis page showing:
+
+- Physical-property summary.
+- Chemical-property summary.
+- Moisture and TS trends.
+- pH trends.
+- Oil-and-grease trends.
+- Metals and contaminant trends.
+- Settling performance trends.
+- Dewaterability comparisons.
+- Missing laboratory tests.
+- Sample history.
+- Handling implications.
+
+Display warnings where a measured value needs further assessment.
+
+Do not automatically declare sludge safe or hazardous based on one laboratory parameter.
+
+Never use a photograph or image-classification model as a replacement for laboratory analysis.
+
+---
+
+PART E — HANDLING PERFORMANCE AND TROUBLESHOOTING
+
+8. MODULE: THICKENING, DEWATERING AND DRYING PERFORMANCE
+
+Build an operational problem-tracking module.
+
+It must explain and track problems at the different sludge-handling stages.
+
+8.1 Thickening
+
+Track problems such as:
+
+- Poor settling.
+- Slow settling.
+- Excessive sludge accumulation.
+- Cloudy supernatant.
+- Suspended solids in overflow.
+- Foaming.
+- Odour.
+- Unstable sludge blanket.
+
+Evidence can include:
+
+- Settling test.
+- Settled sludge volume.
+- Sludge concentration.
+- MLSS where relevant.
+- Overflow clarity.
+- Operator observation.
+- Sludge blanket measurement if available.
+- Instrument reading if available.
+
+8.2 Dewatering
+
+Track:
+
+- Wet filter cake.
+- High cake moisture.
+- Slow filtration.
+- Filter-cloth blockage.
+- Solids loss in filtrate.
+- Excessive polymer consumption.
+- Equipment blockage.
+- Excessive energy usage.
+- Poor dewatering consistency.
+
+Evidence can include:
+
+- Cake moisture.
+- Cake TS.
+- Filtration duration.
+- Pressure.
+- Filtrate quantity.
+- Solids loss measurements.
+- Polymer dosage.
+- Equipment condition.
+- Laboratory results.
+
+8.3 Drying
+
+Track:
+
+- Slow drying.
+- Uneven drying.
+- Weather dependence.
+- High moisture after drying.
+- Poor drainage.
+- Odour.
+- Dust.
+- Excessive energy consumption.
+- Insufficient drying area.
+
+Evidence can include:
+
+- Initial moisture.
+- Current moisture.
+- Drying duration.
+- Weather observations.
+- Bed or equipment condition.
+- Quantity and layer details where measured.
+- Energy consumption where available.
+
+8.4 Operational issue register
+
+Each issue must contain:
+
+- Issue ID.
+- Date.
+- Sludge source.
+- Handling stage.
+- Equipment.
+- Issue category.
+- Operator observation.
+- Measurement evidence.
+- Severity.
+- Suspected cause if known.
+- Investigation recommendation.
+- Corrective action.
+- Responsible person.
+- Action date.
+- Post-action measurement.
+- Result.
+- Closure status.
+
+8.5 Troubleshooting intelligence
+
+Implement transparent rule-based guidance first.
+
+Examples:
+
+- Repeatedly high cake moisture under comparable test conditions should trigger a dewatering performance investigation.
+- A worsening settling trend compared with the plant's baseline should trigger a settling investigation.
+- No measurable moisture decrease across repeated drying measurements should trigger a drying-process review.
+- High solids in filtrate, when measured, should trigger a solids-loss investigation.
+
+The software should explain:
+
+1. What was observed.
+2. Which measurements support the observation.
+3. Which additional measurements may be useful.
+4. Which possible causes should be investigated.
+5. Which corrective actions were recorded.
+6. Whether performance improved afterward.
+
+These must be possible causes and investigations, not guaranteed diagnoses.
+
+Do not invent equipment settings, chemical dosages or corrective instructions.
+
+Compare before-and-after measurements to evaluate the effect of actions.
+
+---
+
+PART F — VOLUME REDUCTION AND SAFE HANDLING
+
+9. MODULE: SLUDGE VOLUME REDUCTION
+
+The main purpose is to understand how sludge volume and moisture change during the handling process.
+
+Create a batch-based workflow.
+
+Each sludge batch must have:
+
+- Unique Batch ID.
+- Source plant.
+- Source treatment stage.
+- Sludge stream.
+- Generation date or source period.
+- Initial quantity.
+- Measurement unit.
+- Current location.
+- Handling history.
+
+9.1 Handling stages
+
+Support configurable processes including:
+
+- Thickening.
+- Conditioning.
+- Dewatering.
+- Solar drying.
+- Mechanical drying.
+- Thermal drying.
+- Other handling operations.
+
+9.2 Before-and-after data collection
+
+For every handling stage, record:
+
+- Batch ID.
+- Stage.
+- Date and time.
+- Initial sludge quantity.
+- Initial volume.
+- Initial mass where measured.
+- Initial moisture.
+- Initial TS.
+- Equipment.
+- Conditioning method.
+- Chemical used, if applicable.
+- Chemical dosage, if recorded.
+- Process duration.
+- Final volume.
+- Final mass.
+- Final moisture.
+- Final TS.
+- Filtrate or centrate volume.
+- Other separated liquid.
+- Remarks.
+
+Do not assume that every stage has all measurements available.
+
+9.3 Volume reduction calculations
+
+For the same batch and comparable measurements:
+
+"Stage volume reduction (%) = (Before volume - After volume) / Before volume × 100"
+
+"Overall volume reduction (%) = (Original volume - Final volume) / Original volume × 100"
+
+Example:
+
+Original sludge volume = 1,000 L.
+
+After thickening = 600 L.
+
+After dewatering = 200 L.
+
+Thickening stage reduction = 40%.
+
+Dewatering stage reduction = 66.67%.
+
+Overall reduction = 80%.
+
+Display both stage-wise and overall reduction.
+
+9.4 Solids mass-balance safeguards
+
+Volume reduction is not the same as solids removal.
+
+Track the solids remaining in:
+
+- Final sludge cake.
+- Filtrate.
+- Centrate.
+- Separated process water.
+- Other recorded outputs.
+
+Calculate solids balance only when sufficient mass and TS measurements exist.
+
+Show the basis of each balance.
+
+Do not imply that contaminants have been destroyed simply because sludge volume has decreased.
+
+9.5 Conditioning
+
+Allow users to record:
+
+- Conditioning chemical.
+- Chemical type.
+- Dosage.
+- Batch.
+- Test conditions.
+- Before-conditioning results.
+- After-conditioning results.
+- Related laboratory tests.
+
+Do not automatically prescribe polymers or chemical dosages.
+
+Require trials or valid engineering evidence for any recommendation.
+
+9.6 Volume reduction analysis
+
+Display:
+
+- Original sludge volume.
+- Final sludge volume.
+- Stage-wise reduction.
+- Overall reduction.
+- Moisture before and after.
+- TS before and after.
+- Separated liquid quantity.
+- Dry-solids mass where measurable.
+- Missing information.
+- Batch history.
+
+---
+
+PART G — STORAGE AND INVENTORY
+
+10. MODULE: SLUDGE STORAGE MANAGEMENT
+
+Track sludge stored in:
+
+- Tanks.
+- Pits.
+- Storage rooms.
+- Covered storage.
+- Drying beds.
+- Other configured storage areas.
+
+For every storage unit, maintain:
+
+- Storage ID.
+- Storage name.
+- Location.
+- Capacity.
+- Unit.
+- Sludge type.
+- Current inventory.
+- Batch IDs.
+- Opening stock.
+- Additions.
+- Removals.
+- Transfers.
+- Adjustments.
+- Last measurement date.
+- Responsible person.
+
+10.1 Storage calculations
+
+"Storage utilisation (%) = Current inventory / Storage capacity × 100"
+
+Calculate only when both quantities are compatible.
+
+Use configured warning levels.
+
+Do not invent a universal allowable storage period.
+
+10.2 Inventory ledger
+
+Use a proper movement ledger.
+
+"Closing inventory = Opening inventory + Additions - Removals ± Validated adjustments"
+
+A transfer must not be counted twice.
+
+Keep a traceable relationship between source and destination storage units.
+
+Do not allow silent inventory changes.
+
+Require a reason and audit record for manual adjustments.
+
+10.3 Storage inspections
+
+Track:
+
+- Inspection date.
+- Storage unit.
+- Leakage.
+- Leachate.
+- Odour.
+- Overflow.
+- Container damage.
+- Cover condition.
+- Containment condition.
+- Labelling.
+- Housekeeping.
+- Corrective action.
+- Inspector.
+- Evidence attachment.
+
+Show overdue inspections and unresolved observations.
+
+---
+
+PART H — ENVIRONMENTAL COMPLIANCE AND DISPOSAL
+
+11. MODULE: COMPLIANCE MANAGEMENT
+
+Create an evidence-based environmental compliance system.
+
+The application supports compliance tracking. It is not a regulatory authority or a legal certification service.
+
+11.1 Compliance objectives
+
+Help the industry track:
+
+- Applicable laws and rules.
+- Current legal references.
+- Plant-specific consent conditions.
+- Hazardous-waste authorisation conditions, where applicable.
+- Waste classification evidence.
+- Storage requirements.
+- Inspection frequency.
+- Labelling and packaging.
+- Transportation requirements.
+- Destination authorisation.
+- Disposal or utilisation evidence.
+- Upcoming renewals.
+- Missing records.
+- Corrective actions.
+
+11.2 Regulatory source verification
+
+Research applicable Indian and Karnataka requirements before configuring the compliance library.
+
+Potential starting references include:
+
+- Environment (Protection) Act, 1986.
+- Environment (Protection) Rules, 1986.
+- Water (Prevention and Control of Pollution) Act, 1974.
+- Air (Prevention and Control of Pollution) Act, 1981, where relevant.
+- Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016, as amended.
+- Applicable CPCB guidelines, standards and technical directions.
+- Applicable Karnataka State Pollution Control Board conditions and directions.
+- Other waste-management rules only when their scope is relevant to the actual waste.
+
+11.3 Latest amendment verification
+
+At the time of implementation, research the latest available rules and amendments.
+
+Use:
+
+1. Official Gazette of India.
+2. Ministry of Environment, Forest and Climate Change.
+3. CPCB.
+4. KSPCB.
+5. Applicable official government notifications and directions.
+
+Starting URLs:
+
+- https://www.moef.gov.in/rules-regulations-3
+- https://moef.gov.in/
+- https://cpcb.nic.in/
+- https://kspcb.karnataka.gov.in/
+- https://egazette.gov.in/
+
+Check the complete legal text, amendment dates, effective dates, applicable schedules and clauses.
+
+As research starting points, examine:
+
+- G.S.R. 177(E), 12 March 2024.
+- G.S.R. 438(E), 1 July 2025.
+- G.S.R. 636(E), 16 July 2026.
+
+These are not permission to assume that no later amendment exists. Check for subsequent notifications through the actual implementation date.
+
+For example, G.S.R. 636(E) concerns deletion of the brine-sludge entry associated with caustic soda and chlorine production. Do not apply that process-specific amendment as a classification rule for a food-processing ETP.
+
+Record the exact legal source, clause, issue date, effective date and applicability explanation.
+
+Never copy a requirement from a different state or industry and present it as a universal Karnataka requirement.
+
+11.4 Waste classification
+
+Do not assume every ETP sludge is hazardous.
+
+Classification must be evaluated using:
+
+- Industrial process.
+- Applicable scheduled waste category.
+- Sludge source.
+- Relevant laboratory analysis.
+- Current legal criteria.
+- Applicable authorisation conditions.
+
+The system must permit the classification status to be:
+
+- Verified hazardous.
+- Verified non-hazardous, where the evidence supports that status.
+- Pending laboratory evidence.
+- Pending legal review.
+- Unknown.
+- Not applicable with a reason.
+
+The software must not automatically declare sludge safe or hazardous merely because a parameter is high or low.
+
+11.5 Plant-specific consent and authorisation
+
+This requirement is particularly important for the demonstration plant.
+
+Create a document-management and condition-extraction workflow for:
+
+- Consent to Establish.
+- Consent to Operate.
+- Combined Consent and Authorisation, where applicable.
+- Hazardous-waste authorisation, where separately applicable.
+- Consent renewals.
+- Consent amendments.
+- KSPCB directions.
+- Inspection reports.
+- Other plant-specific permissions.
+
+For every extracted condition, save:
+
+- Document name.
+- Document number.
+- Issue date.
+- Validity date.
+- Document version.
+- Page number.
+- Exact text.
+- Legal or consent source.
+- Required action.
+- Threshold or limit.
+- Unit.
+- Monitoring frequency.
+- Evidence required.
+- Due date.
+- Verification status.
+- Reviewer.
+- Review date.
+
+Never invent a condition for an industry.
+
+Never assume an authorisation is valid without checking the document and expiry date.
+
+If the actual current consent or authorisation is unavailable, display:
+
+"Plant-specific requirement pending verification — upload the current signed KSPCB document."
+
+Do not present a generic legal provision as though it is a condition in the demonstration plant's consent order.
+
+11.6 Compliance obligation tracker
+
+Create actionable tasks for:
+
+- Document renewal.
+- Monitoring.
+- Laboratory testing.
+- Storage inspection.
+- Record maintenance.
+- Waste dispatch.
+- Disposal evidence.
+- Corrective action.
+- Required reporting.
+
+Each task must have:
+
+- Requirement.
+- Source and clause.
+- Applicability.
+- Frequency.
+- Last completion.
+- Next due date.
+- Responsible person.
+- Supporting evidence.
+- Status.
+
+Statuses:
+
+- Verified.
+- Pending evidence.
+- Pending review.
+- Upcoming.
+- Due.
+- Overdue.
+- Action required.
+- Not applicable.
+- Unknown.
+
+11.7 Compliance and environmental risk monitoring
+
+Track:
+
+- Storage leakage.
+- Leachate.
+- Odour.
+- Overflow.
+- Unauthorised handling.
+- Unverified transporter.
+- Unverified destination.
+- Missing laboratory documents.
+- Missing disposal receipts.
+- Expired authorisation.
+- Overdue inspection.
+- Unresolved environmental incidents.
+
+Every alert must explain the reason and the supporting record.
+
+Do not show a green "compliant" status simply because no alert has been generated.
+
+11.8 Transport and final disposal
+
+Create a traceability workflow:
+
+Sludge batch → Storage → Dispatch → Transporter → Destination → Receipt → Disposal/utilisation evidence → Closure.
+
+Track:
+
+- Dispatch ID.
+- Batch ID.
+- Waste classification evidence.
+- Quantity dispatched.
+- Unit.
+- Dispatch date.
+- Transporter.
+- Vehicle number.
+- Transport-document reference.
+- Destination.
+- Destination authorisation evidence.
+- Manifest or movement record where applicable.
+- Receiving date.
+- Quantity received.
+- Difference between sent and received quantities.
+- Disposal or utilisation certificate.
+- Closure status.
+
+Do not mark disposal complete when a vehicle merely leaves the premises.
+
+Require suitable receiving and disposal evidence.
+
+Do not assume a universal storage duration. Use verified applicable law and plant-specific authorisation conditions.
+
+11.9 Compliance reports
+
+Generate:
+
+- Consent-condition register.
+- Authorisation register.
+- Upcoming and overdue requirements.
+- Waste classification evidence register.
+- Storage inspection report.
+- Environmental incident register.
+- Dispatch and transport report.
+- Disposal evidence register.
+- Missing-document report.
+- Compliance review summary.
+
+---
+
+PART I — TECHNOLOGY SELECTION AND COST ANALYSIS
+
+12. MODULE: SLUDGE-HANDLING TECHNOLOGY COMPARISON
+
+Build a decision-support module to compare handling and dewatering technologies.
+
+Include configurable options such as:
+
+- Gravity thickening.
+- Filter press.
+- Belt filter press.
+- Centrifuge.
+- Solar drying beds.
+- Mechanical drying.
+- Thermal drying.
+- Conditioning systems.
+- Other technologies added by the user.
+
+12.1 Technical feasibility criteria
+
+Compare:
+
+- Sludge characteristics.
+- Sludge feed quantity.
+- Required throughput.
+- Achievable solids concentration.
+- Achievable moisture reduction.
+- Space requirements.
+- Energy availability.
+- Water availability.
+- Labour.
+- Maintenance capabilities.
+- Climate.
+- Equipment availability.
+- Integration with existing ETP infrastructure.
+- Filtrate or centrate handling.
+- Final residual-sludge route.
+
+12.2 Capital cost
+
+Allow entry of:
+
+- Equipment quotation.
+- Installation.
+- Civil work.
+- Electrical work.
+- Commissioning.
+- Auxiliary equipment.
+- Other capital costs.
+
+Store supplier, quotation date, quotation number and supporting document.
+
+12.3 Operating cost
+
+Allow entry of:
+
+- Energy consumption.
+- Energy tariff.
+- Chemical consumption.
+- Chemical price.
+- Labour.
+- Maintenance.
+- Spare parts.
+- Water.
+- Transport.
+- Disposal.
+- Other operating costs.
+
+Calculate:
+
+"Annual operating cost = Energy + Chemicals + Labour + Maintenance + Disposal + Other operating costs"
+
+12.4 Cost comparison
+
+Calculate:
+
+"Cost per tonne of dry solids = Relevant total cost / Dry solids processed (tonnes)"
+
+Keep capital expenditure and operating expenditure separate.
+
+Calculate payback only when reliable capital-cost and savings data exist.
+
+12.5 Environmental comparison
+
+Compare:
+
+- Filtrate or centrate generation.
+- Wastewater management.
+- Air emissions.
+- Odour.
+- Dust.
+- Contaminant concentration or transfer.
+- Residual sludge quantity.
+- Worker safety.
+- Energy requirement.
+- Environmental risks.
+
+12.6 Technology scoring
+
+Allow users to compare technologies against configurable criteria and weights.
+
+Show:
+
+- Criteria.
+- Input data.
+- Scoring method.
+- Weighting.
+- Missing inputs.
+- Evidence sources.
+- Final comparison.
+
+Do not rank technologies when essential information is missing.
+
+Do not fabricate supplier prices, drying performance, cake-solids values or equipment capacities.
+
+All broad industry tendencies must be labelled as reference assumptions, not plant-specific guarantees.
+
+Provide an explainable comparison report that helps the engineering team make a decision.
+
+---
+
+PART J — PROBLEM ANALYSIS AND PERFORMANCE IMPROVEMENT
+
+13. MODULE: DATA-BASED PROBLEM ANALYSIS
+
+Create an analysis module that connects measured sludge properties to operating and handling problems.
+
+Examples:
+
+High moisture
+
+If sludge has high moisture:
+
+- Identify the source stream.
+- Review TS.
+- Compare cake moisture before and after dewatering.
+- Review dewatering-test conditions.
+- Review equipment and conditioning history.
+- Show possible investigations.
+
+Do not claim a technology will fix the problem without evidence.
+
+Poor settling
+
+If settling readings worsen:
+
+- Compare historical readings.
+- Check test duration.
+- Review method consistency.
+- Compare other relevant process parameters.
+- Check operator observations.
+- Create an investigation record.
+
+High oil and grease
+
+If O&G is reported:
+
+- Identify whether the result refers to wastewater or sludge.
+- Identify sample basis and units.
+- Compare with other samples.
+- Flag the need for process-specific handling assessment.
+
+Contaminants and metals
+
+If metals or chemical contaminants are reported:
+
+- Verify units and sample basis.
+- Compare with applicable legal criteria only when the relevant rule and waste category are verified.
+- Identify missing test evidence.
+- Flag specialist review when needed.
+
+Do not create unsupported hazardous-waste classifications.
+
+Gap analysis
+
+Build a structured analysis of existing practices versus tracked practices.
+
+Potential gaps include:
+
+- Separate records with no unified history.
+- Missing links between generation and laboratory samples.
+- Unclear event classification.
+- Manual calculations without traceability.
+- Missing before-and-after process data.
+- Incomplete storage inventory.
+- Missing inspection history.
+- Scattered disposal documents.
+- Incomplete technology cost comparison.
+
+These are examples to evaluate, not facts to assert about every industry.
+
+Allow the user to document:
+
+- Current practice.
+- Evidence.
+- Identified gap.
+- Operational impact.
+- Recommended improvement.
+- Responsible person.
+- Progress.
+- Closure evidence.
+
+---
+
+PART K — DATASETS AND OPTIONAL MACHINE LEARNING
+
+14. REAL DATA AND ANALYTICS POLICY
+
+The application must be data-driven.
+
+Research publicly available industrial sludge datasets where access and permitted use allow.
+
+Investigate relevant data concerning:
+
+- Industrial sludge moisture.
+- Total solids.
+- Dewatering performance.
+- Settling.
+- Filtration.
+- Drying.
+- Sludge generation.
+- Chemical characterisation.
+- Wastewater treatment mass balance.
+
+For every dataset considered, record:
+
+- Name.
+- Publisher.
+- Source URL.
+- Licence.
+- Industry.
+- Process.
+- Sample size.
+- Parameters.
+- Measurement units.
+- Target variable.
+- Missing-data percentage.
+- Date range.
+- Suitability.
+- Limitations.
+
+ML implementation conditions
+
+Do not train a model simply to advertise AI.
+
+Only train a model if the data genuinely supports the intended task.
+
+Before implementation:
+
+1. Check dataset quality.
+2. Check measurement units.
+3. Check the source industry and process.
+4. Check the available target variable.
+5. Check whether the data is representative.
+6. Prevent train/test leakage.
+7. Create a defensible train, validation and test split.
+8. Compare against a simple baseline.
+9. Report evaluation metrics.
+10. Document limitations and appropriate use.
+
+Do not apply a model trained on unrelated industrial sludge to the demonstration food-processing plant without a defensible validation study.
+
+Do not treat synthetic values as genuine field data.
+
+Appropriate initial approach
+
+Implement reliable formula-based calculations and transparent rule-based operational intelligence first.
+
+Optional prediction models may later be considered for supported tasks such as:
+
+- Trend forecasting.
+- Dewatering-performance estimation.
+- Moisture trend prediction.
+- Anomaly detection.
+
+The model must never replace:
+
+- Laboratory tests.
+- Verified operating measurements.
+- Regulatory classification.
+- Legal review.
+- Human engineering approval.
+
+Clearly label all predictions.
+
+---
+
+PART L — DASHBOARD AND REPORTING
+
+15. COMMAND CENTRE DASHBOARD
+
+Create a professional industrial command centre.
+
+It must give an accurate operational overview rather than presenting decorative numbers.
+
+Include:
+
+Generation indicators
+
+- Wastewater treated today.
+- Confirmed sludge generated today.
+- Generation by stream.
+- Wet sludge volume intensity.
+- Wet sludge mass intensity if measurable.
+- Dry-solids intensity if measurable.
+- Pending generation verification.
+
+Characterisation indicators
+
+- Latest moisture.
+- Latest TS.
+- Latest pH.
+- Latest settling result.
+- Latest dewaterability result.
+- Missing laboratory tests.
+
+Handling indicators
+
+- Open thickening problems.
+- Open dewatering problems.
+- Open drying problems.
+- Corrective actions in progress.
+- Before-and-after improvement trends.
+
+Volume reduction indicators
+
+- Batch volume before processing.
+- Final batch volume.
+- Stage-wise reduction.
+- Overall reduction.
+- Moisture improvement.
+- Missing dry-solids information.
+
+Storage indicators
+
+- Current sludge stock.
+- Storage utilisation.
+- Storage issues.
+- Upcoming inspections.
+
+Compliance indicators
+
+- Pending evidence.
+- Upcoming requirements.
+- Overdue tasks.
+- Unverified plant-specific conditions.
+- Pending disposal records.
+
+Charts
+
+- Daily wastewater versus sludge generation.
+- Sludge generation by stream.
+- Wet sludge generation intensity.
+- Dry-solids intensity where measurable.
+- Moisture trends.
+- Total-solids trends.
+- Handling performance.
+- Storage inventory.
+- Batch volume reduction.
+- Technology cost comparison.
+
+Charts must retrieve real values from the database.
+
+Use appropriate date ranges and filters.
+
+Do not render fake live values.
+
+Show "Insufficient data" instead of misleading zeroes or invented numbers.
+
+---
+
+PART M — REPORTING AND EXPORTS
+
+16. REPORT GENERATION
+
+Create downloadable and print-friendly reports.
+
+Support PDF and CSV exports, and spreadsheet exports where appropriate.
+
+Reports should include:
+
+1. Daily ETP operating report.
+2. Sludge generation report.
+3. Sludge generation intensity report.
+4. Monthly sludge generation report.
+5. Laboratory characterisation report.
+6. Settling analysis report.
+7. Dewaterability report.
+8. Thickening performance report.
+9. Dewatering performance report.
+10. Drying performance report.
+11. Volume reduction report.
+12. Storage inventory report.
+13. Inspection report.
+14. Compliance condition report.
+15. Transportation and disposal report.
+16. Technology comparison report.
+17. Operating cost report.
+18. Problem and corrective-action report.
+
+Every report must contain:
+
+- Plant name.
+- Reporting date.
+- Reporting period.
+- Data sources.
+- Units.
+- Calculation methods.
+- Relevant assumptions.
+- Missing information.
+- Generated timestamp.
+
+Never hide provisional data inside a report as though it were confirmed.
+
+---
+
+PART N — LOCAL TECHNOLOGY AND ARCHITECTURE
+
+17. LOCAL-FIRST APPLICATION
+
+The first version must run on a Windows laptop or desktop.
+
+It must not require:
+
+- Public hosting.
+- A domain.
+- Cloud database.
+- Cloud storage.
+- Paid APIs.
+- Online authentication providers.
+- An externally accessible web server.
+
+Prefer this implementation stack:
+
+Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS or clean modular CSS.
+- Recharts.
+- Lucide icons.
+- React Router.
+- React Hook Form.
+- Zod.
+
+Backend
+
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- Alembic.
+- Pytest.
+
+Database
+
+- SQLite.
+- Store the database locally in "data/sludge_management.db".
+
+Additional libraries
+
+Use Pandas for suitable data-import and analytics tasks.
+
+Use reliable PDF and spreadsheet libraries for reports.
+
+The coding agent may propose equivalent technologies only when the chosen environment cannot support this stack, and must preserve the architecture, data integrity and behaviour specified here.
+
+Local addresses
+
+- Frontend: "http://127.0.0.1:5173"
+- Backend: "http://127.0.0.1:8000"
+- API documentation: "http://127.0.0.1:8000/docs"
+
+Bind services to localhost only.
+
+Windows execution files
+
+Create:
+
+- "setup.bat"
+- "start_app.bat"
+- "stop_app.bat"
+- "README.md"
+
+Setup must initialise the project, environment, dependencies, database and migrations.
+
+Start must launch both frontend and backend and show helpful errors.
+
+Stop must stop only application processes started by the project.
+
+Database data must persist across application restarts.
+
+---
+
+PART O — DATABASE DESIGN
+
+18. RELATIONAL DATABASE
+
+Design a clean relational SQLite database.
+
+Include suitable tables or equivalent structures for:
+
+- Plants.
+- ETP configurations.
+- Treatment stages.
+- Stage connections.
+- Equipment.
+- Measurement points.
+- Sludge streams.
+- Daily wastewater records.
+- Sludge events.
+- Generation calculations.
+- Laboratory samples.
+- Laboratory results.
+- Raw laboratory tests.
+- Operational issues.
+- Corrective actions.
+- Handling batches.
+- Handling-process stages.
+- Storage locations.
+- Inventory movements.
+- Storage inspections.
+- Regulatory references.
+- Legal rule versions.
+- Consent documents.
+- Consent conditions.
+- Compliance tasks.
+- Waste classifications and evidence.
+- Transporters.
+- Dispatches.
+- Disposal destinations.
+- Disposal evidence.
+- Technology options.
+- Technology quotations.
+- Technology operating costs.
+- Technology comparisons.
+- Attachments.
+- Users or operator profiles, if applicable.
+- Audit logs.
+- Application settings.
+
+Use:
+
+- Foreign keys.
+- Unique IDs.
+- Indexes.
+- Database constraints.
+- Database transactions.
+- Migrations.
+- Soft deletion or controlled archival.
+- Validation.
+- Audit history.
+
+Store measurement values with reliable unit information.
+
+Keep source information linked to calculations.
+
+Important operational and compliance records must not be silently overwritten.
+
+Audit trail
+
+For important actions, record:
+
+- Record type.
+- Record ID.
+- Action.
+- Previous value.
+- New value.
+- Date and time.
+- Operator.
+- Reason for change.
+
+Database persistence
+
+Verify that data remains available after:
+
+- Closing the browser.
+- Closing the backend.
+- Restarting the computer.
+- Restarting the application.
+
+---
+
+PART P — BACKEND AND API
+
+19. API ARCHITECTURE
+
+Create a modular backend.
+
+Use consistent REST API endpoints under:
+
+"/api/v1/"
+
+Required endpoint groups:
+
+- "/plants"
+- "/configurations"
+- "/treatment-stages"
+- "/sludge-streams"
+- "/daily-operations"
+- "/sludge-events"
+- "/generation"
+- "/calculations"
+- "/samples"
+- "/laboratory-results"
+- "/raw-tests"
+- "/handling-issues"
+- "/corrective-actions"
+- "/batches"
+- "/handling-stages"
+- "/storage"
+- "/inventory"
+- "/inspections"
+- "/compliance/references"
+- "/compliance/documents"
+- "/compliance/conditions"
+- "/compliance/tasks"
+- "/dispatches"
+- "/destinations"
+- "/disposal-evidence"
+- "/technologies"
+- "/technology-comparisons"
+- "/reports"
+- "/attachments"
+- "/dashboard"
+- "/settings"
+- "/backups"
+
+Separate:
+
+- API route handlers.
+- Database models.
+- Input and output schemas.
+- Business logic.
+- Calculation services.
+- Unit conversions.
+- Validation services.
+- Compliance logic.
+- Reporting logic.
+
+Use appropriate HTTP methods and status codes.
+
+Implement:
+
+- Request validation.
+- Error handling.
+- Pagination.
+- Filtering.
+- Safe file uploads.
+- Transaction handling.
+- Local CORS restrictions.
+- Structured logging.
+
+---
+
+PART Q — CALCULATION ACCURACY
+
+20. CENTRAL ENGINEERING CALCULATION SERVICE
+
+All important numerical calculations must be implemented in reusable backend services.
+
+Do not repeat formulas separately throughout frontend components.
+
+Create a central unit-conversion service.
+
+Support appropriate units such as:
+
+- mL.
+- L.
+- m³.
+- mg/L.
+- g/L.
+- kg.
+- tonnes.
+- kg/m³.
+- percentage.
+- minutes.
+- hours.
+- kWh.
+- ₹.
+
+Global validation rules
+
+1. Never silently replace missing data with zero.
+2. Never assume sludge density.
+3. Never calculate dry-solids mass without the required mass or density and TS inputs.
+4. Never mix mass and volume without a valid conversion.
+5. Never compare inconsistent measurement units.
+6. Never calculate a ratio with a zero denominator.
+7. Never combine data from unrelated reporting periods.
+8. Never treat an inventory reading as daily generation.
+9. Never double-count transfers.
+10. Never treat TSS removal as automatically equal to total sludge generation.
+11. Never declare a contaminant removed simply because volume decreased.
+12. Never present estimates as measured values.
+13. Never hide calculation assumptions.
+
+Calculation provenance
+
+Every calculation result must store:
+
+- Formula identifier.
+- Formula version.
+- Input values.
+- Input units.
+- Input record IDs.
+- Output value.
+- Output unit.
+- Method.
+- Assumptions.
+- Calculation timestamp.
+- Data-quality status.
+
+Allow the user to open a calculation and inspect how the result was obtained.
+
+Use decimal-safe numerical processing where appropriate, particularly for financial and mass-balance calculations.
+
+---
+
+PART R — DEMONSTRATION INDUSTRY DATA
+
+21. DEMONSTRATION PLANT
+
+Create a clearly labelled sample configuration.
+
+Industry: Provit Foods Pvt. Ltd.
+
+Location: Yedapadavu, Karnataka, India.
+
+Industry type: Chicken processing / food processing.
+
+ETP designed capacity: 400 KLD.
+
+Possible expansion capacity mentioned in the project reference: 600 KLD.
+
+This is only a demonstration configuration.
+
+21.1 Tank capacities from the supplied civil tank-capacity document
+
+Tank| Capacity
+Collection Tank| 407 m³
+Anoxic Tank| 81.4 m³
+Aeration Tank 1| 273.8 m³
+Aeration Tank 2| 155.4 m³
+MBR Tank| 59.94 m³
+Sludge Holding Tank| 77.7 m³
+Intermediate Tank| 124.8 m³
+Treated Water Tank| 277.5 m³
+
+Retain the source document and its verification status.
+
+Important:
+
+- DAF is mentioned in daily records but is not listed in the supplied civil tank-capacity schedule.
+- DAF may be an equipment/process unit rather than a civil tank.
+- Do not invent a DAF tank capacity.
+- Do not assume MBR sludge is stored in the listed Sludge Holding Tank.
+- The expert record mentions a pit for MBR sludge transfer. Do not assume that this pit is the listed Sludge Holding Tank.
+- Do not invent the Equalisation Tank capacity.
+- Do not confuse a tank's physical capacity with current sludge inventory.
+
+21.2 Daily expert operating records
+
+Load these actual supplied demonstration records.
+
+7 November 2026
+
+- Wastewater treated: 195,100 L.
+- Approximate effluent remaining in Equalisation Tank: 30,000 L.
+- DAF total sludge volume recorded: 7,000 L.
+- MBR sludge: 6,000 L, described as shifted to the pit.
+- Aeration settled-sludge-volume reading: 940 mL/L.
+
+8 November 2026
+
+- Wastewater treated: 194,300 L.
+- Approximate effluent remaining in Equalisation Tank: 30,000 L.
+- DAF total sludge volume recorded: 7,100 L.
+- MBR sludge: 6,000 L, described as shifted to the pit.
+- Aeration settled-sludge-volume reading: 950 mL/L.
+
+21.3 Important interpretation rules
+
+The 30,000 L remaining in the Equalisation Tank is an inventory reading, not an automatic correction to the wastewater-treated quantity.
+
+The 6,000 L MBR record is described as material shifted to a pit.
+
+Initially classify it as a transfer, not confirmed new generation.
+
+The DAF figure is recorded as total sludge volume. Its exact meaning and measurement basis must be confirmed.
+
+The 940 and 950 mL/L values are settling-volume observations. Their test duration and method have not yet been confirmed.
+
+Do not automatically call these SV30 or MLSS.
+
+Do not convert these values into TSS or dry-solids mass.
+
+There are currently no confirmed demonstration values for sludge moisture, sludge density, dry-solids mass or influent/effluent TSS.
+
+Do not create fake values to fill those gaps.
+
+21.4 Conditional calculation tests
+
+7 November:
+
+Wastewater treated = 195.1 m³.
+
+DAF recorded sludge volume = 7,000 L.
+
+Conditional DAF volume ratio:
+
+"7,000 / 195.1 = 35.88 L/m³"
+
+8 November:
+
+Wastewater treated = 194.3 m³.
+
+DAF recorded sludge volume = 7,100 L.
+
+Conditional DAF volume ratio:
+
+"7,100 / 194.3 = 36.54 L/m³"
+
+These must be displayed as provisional recorded DAF sludge-volume ratios, pending confirmation that the DAF record means newly generated sludge.
+
+The combined values of 13,000 L and 13,100 L are allowed only as clearly labelled scenarios where the MBR quantity is explicitly reclassified and confirmed as newly generated in the same reporting period.
+
+Otherwise, exclude the MBR transfer from confirmed generation calculations.
+
+Do not calculate wet sludge mass per tonne or dry-solids mass per tonne for these records because the necessary sludge density and/or TS data are unavailable.
+
+21.5 Demonstration-data status
+
+Label every supplied record as one of:
+
+- Actual expert-provided record.
+- Provisional classification.
+- Pending verification.
+- Illustrative demonstration.
+- Calculated output.
+
+Never blend illustrative values with the actual field records.
+
+---
+
+PART S — DOCUMENTATION AND SOURCE REFERENCES
+
+22. DOCUMENTATION DIRECTORY
+
+Create a professional project documentation folder.
+
+Required documents:
+
+"docs/00_Project_Overview.md"
+
+"docs/01_Original_Problem_Statement.md"
+
+"docs/02_Problem_to_Solution_Mapping.md"
+
+"docs/03_System_Architecture.md"
+
+"docs/04_Process_Flow_and_Data_Flow.md"
+
+"docs/05_Database_Design.md"
+
+"docs/06_API_Documentation.md"
+
+"docs/07_Generation_Calculations.md"
+
+"docs/08_Characterisation_Methods.md"
+
+"docs/09_Handling_and_Volume_Reduction.md"
+
+"docs/10_Inventory_and_Storage.md"
+
+"docs/11_Compliance_and_Regulatory_References.md"
+
+"docs/12_Technology_and_Cost_Comparison.md"
+
+"docs/13_Data_Quality_and_Audit_Rules.md"
+
+"docs/14_Testing_Report.md"
+
+"docs/15_User_Manual.md"
+
+"docs/16_Limitations_and_Pending_Verifications.md"
+
+"docs/17_External_Datasets_and_Model_Assessment.md"
+
+Reference folder
+
+Create:
+
+"docs/reference/"
+
+Store source material supplied by the project team:
+
+- Original problem-statement PDF.
+- Civil tank-capacity document.
+- Daily expert operating records.
+- Laboratory reports.
+- Actual current KSPCB consent order.
+- Actual current authorisation if applicable.
+- KSPCB inspection reports.
+- Relevant Gazette notifications.
+- Relevant CPCB guidance.
+- Valid technical references.
+
+Do not fabricate missing documents.
+
+For each important engineering rule, formula or compliance condition, store its source and verification state.
+
+Create a clear mapping:
+
+Original problem → Engineering solution → Software module → Data required → Calculation or workflow → Expected result → Test case.
+
+---
+
+PART T — APPLICATION SECURITY AND RELIABILITY
+
+23. LOCAL APPLICATION SAFETY
+
+Implement:
+
+- Localhost-only network binding.
+- Input validation.
+- File-type validation.
+- Upload-size restrictions.
+- Safe stored filenames.
+- Path-traversal protection.
+- Safe database transactions.
+- Error logging.
+- Application backups.
+- Restore procedure.
+- Database migration handling.
+- Controlled deletion.
+- Audit history.
+
+Do not overwrite the database during normal setup or restart.
+
+Do not expose database or server filesystem paths to normal users.
+
+Do not commit real industrial records, confidential documents or database files to source control.
+
+Create ".gitignore" appropriately.
+
+Create a backup procedure that safely handles active database connections.
+
+---
+
+PART U — COMPLETE TESTING
+
+24. TESTING IS A MANDATORY PART OF DEVELOPMENT
+
+The application is not complete just because the frontend opens.
+
+Create and run automated tests.
+
+Backend unit tests
+
+Test:
+
+- Unit conversions.
+- Wet-sludge-volume intensity.
+- Wet sludge mass intensity.
+- Dry-solids intensity.
+- TSS load.
+- Net TSS removal.
+- Moisture.
+- Total solids.
+- Settled volume.
+- Cake moisture.
+- Cake TS.
+- Batch volume reduction.
+- Overall volume reduction.
+- Dry-solids balance where supported.
+- Storage utilisation.
+- Inventory balance.
+- Transfer accounting.
+- Annual operating cost.
+- Cost per tonne of dry solids.
+- Missing-input behaviour.
+- Invalid units.
+- Zero denominators.
+- Negative quantities.
+- Data-period mismatch.
+- Duplicate event prevention.
+
+Backend integration tests
+
+Test:
+
+1. Plant creation.
+2. ETP configuration.
+3. Treatment-stage creation.
+4. Sludge-stream creation.
+5. Wastewater flow entry.
+6. Sludge event entry.
+7. Generation calculation.
+8. Characterisation sample entry.
+9. Moisture and TS calculation.
+10. Settling test.
+11. Dewaterability test.
+12. Handling issue.
+13. Corrective action.
+14. Batch creation.
+15. Volume reduction.
+16. Inventory addition.
+17. Inventory transfer.
+18. Inventory removal.
+19. Storage inspection.
+20. Consent document.
+21. Consent-condition entry.
+22. Compliance task.
+23. Disposal dispatch.
+24. Receiving evidence.
+25. Technology comparison.
+26. Report export.
+27. Database persistence after restart.
+
+Frontend tests
+
+Test:
+
+- Navigation.
+- Every main module.
+- Form submission.
+- Validation.
+- Save and edit.
+- Search and filtering.
+- Tables.
+- Charts.
+- Empty states.
+- Error states.
+- Success states.
+- Destructive-action confirmation.
+- Document upload.
+- Calculation visibility.
+- Dashboard refresh.
+
+End-to-end journeys
+
+Where supported, use browser automation to test complete user workflows.
+
+Numerical acceptance tests
+
+Test 1 — Moisture
+
+Empty container = 20 g.
+
+Container + wet sample = 120 g.
+
+Container + dry sample = 35 g.
+
+Expected moisture = 85%.
+
+Expected TS = 15%.
+
+Test 2 — Settling
+
+Initial sample = 1,000 mL.
+
+Settled sludge = 250 mL.
+
+Time = 30 minutes.
+
+Expected result = 250 mL/L after 30 minutes.
+
+Test 3 — Volume reduction
+
+Initial volume = 1,000 L.
+
+After thickening = 600 L.
+
+After dewatering = 200 L.
+
+Expected thickening reduction = 40%.
+
+Expected dewatering-stage reduction = 66.67%.
+
+Expected overall reduction = 80%.
+
+Test 4 — Wastewater flow
+
+195,100 L = 195.1 m³.
+
+194,300 L = 194.3 m³.
+
+Test 5 — Conditional DAF ratios
+
+7,000 / 195.1 = approximately 35.88 L/m³.
+
+7,100 / 194.3 = approximately 36.54 L/m³.
+
+Display them as provisional until the DAF record classification is confirmed.
+
+Test 6 — Transfer protection
+
+Record 6,000 L MBR sludge as a transfer.
+
+Expected: it must not increase newly generated sludge totals.
+
+Expected: both source and destination inventory movements must be traceable.
+
+Test 7 — Inventory
+
+Opening stock + additions - removals ± adjustments = closing stock.
+
+Every adjustment must have an audit entry.
+
+Test 8 — Missing data
+
+Try calculating dry-solids generation without sludge mass or valid density and TS data.
+
+Expected: no invented result. The application must display which inputs are missing.
+
+Final quality gate
+
+Before claiming completion:
+
+- Run all backend tests.
+- Run all frontend tests.
+- Run database migration tests.
+- Run the production build.
+- Check browser console errors.
+- Check backend logs.
+- Test all visible buttons.
+- Test all menu links.
+- Test data persistence.
+- Test calculations independently.
+- Verify all charts use database records.
+- Verify no generated demo values are presented as actual plant measurements.
+
+Fix failures before delivery.
+
+If a test cannot run, report the exact reason. Never claim it passed.
+
+---
+
+PART V — IMPLEMENTATION PROCESS
+
+25. BUILD THE SOFTWARE IN STAGES
+
+Follow this implementation sequence.
+
+Stage 1 — Foundation
+
+- Inspect workspace.
+- Create project structure.
+- Set up frontend.
+- Set up backend.
+- Create SQLite database.
+- Configure migrations.
+- Create local execution scripts.
+- Confirm both services run.
+
+Stage 2 — Industrial user interface
+
+- Create application design system.
+- Build navigation.
+- Build command centre.
+- Build ETP process flow.
+- Build reusable tables.
+- Build reusable forms.
+- Build notification and status components.
+- Create responsive pages.
+
+Stage 3 — Plant configuration and generation
+
+- Industry setup.
+- ETP stages.
+- Sludge sources.
+- Daily operations.
+- Sludge event classification.
+- Generation calculations.
+- Generation trend charts.
+
+Stage 4 — Characterisation
+
+- Sample management.
+- Direct result entry.
+- Raw test entry.
+- Moisture and TS.
+- Settling.
+- Dewaterability.
+- Historical analysis.
+
+Stage 5 — Handling and volume reduction
+
+- Thickening.
+- Dewatering.
+- Drying.
+- Operational issues.
+- Corrective actions.
+- Batch tracking.
+- Volume reduction.
+- Solids-balance support.
+
+Stage 6 — Storage and inventory
+
+- Storage configuration.
+- Inventory ledger.
+- Movements.
+- Inspections.
+- Capacity alerts.
+
+Stage 7 — Compliance and disposal
+
+- Regulatory reference library.
+- Plant-specific consent upload.
+- Condition verification.
+- Compliance tasks.
+- Transport.
+- Disposal evidence.
+- Reports.
+
+Stage 8 — Technology and cost analysis
+
+- Technology library.
+- Technical criteria.
+- Cost data.
+- Environmental considerations.
+- Comparison.
+- Reports.
+
+Stage 9 — Reports and analytics
+
+- Dashboard.
+- Charts.
+- CSV and spreadsheet exports.
+- PDF reports.
+- Audit reports.
+
+Stage 10 — Testing and finalisation
+
+- Run automated tests.
+- Verify calculations.
+- Verify persistence.
+- Test user journeys.
+- Fix errors.
+- Complete documentation.
+- Verify setup and shutdown.
+
+Do not build every page as a static mockup.
+
+Complete each module's database, backend, frontend and tests before treating the module as finished.
+
+---
+
+PART W — REQUIRED PROJECT STRUCTURE
+
+26. SOURCE CODE ORGANISATION
+
+Create a clean maintainable structure such as:
+
+industrial-etp-sludge-management/
+|
+|-- frontend/
+|   |-- src/
+|   |   |-- api/
+|   |   |-- app/
+|   |   |-- components/
+|   |   |-- layouts/
+|   |   |-- pages/
+|   |   |-- features/
+|   |   |   |-- dashboard/
+|   |   |   |-- plant-configuration/
+|   |   |   |-- process-flow/
+|   |   |   |-- generation/
+|   |   |   |-- characterisation/
+|   |   |   |-- handling/
+|   |   |   |-- volume-reduction/
+|   |   |   |-- inventory/
+|   |   |   |-- compliance/
+|   |   |   |-- disposal/
+|   |   |   |-- technology/
+|   |   |   |-- reports/
+|   |   |-- hooks/
+|   |   |-- types/
+|   |   |-- utils/
+|   |   |-- styles/
+|   |   |-- tests/
+|   |-- package.json
+|
+|-- backend/
+|   |-- app/
+|   |   |-- api/
+|   |   |-- core/
+|   |   |-- db/
+|   |   |-- models/
+|   |   |-- schemas/
+|   |   |-- repositories/
+|   |   |-- services/
+|   |   |   |-- calculations/
+|   |   |   |-- unit_conversion/
+|   |   |   |-- generation/
+|   |   |   |-- characterisation/
+|   |   |   |-- handling/
+|   |   |   |-- inventory/
+|   |   |   |-- compliance/
+|   |   |   |-- analytics/
+|   |   |   |-- reporting/
+|   |   |-- tests/
+|   |-- requirements.txt
+|   |-- alembic.ini
+|
+|-- data/
+|   |-- uploads/
+|   |-- backups/
+|   |-- sludge_management.db
+|
+|-- docs/
+|   |-- reference/
+|
+|-- logs/
+|
+|-- setup.bat
+|-- start_app.bat
+|-- stop_app.bat
+|-- README.md
+|-- .gitignore
+
+The implementation may improve this structure, but all modules must remain clearly separated and maintainable.
+
+---
+
+PART X — FINAL COMPLETION REQUIREMENTS
+
+27. WHAT MUST BE WORKING BEFORE YOU DECLARE THE PROJECT COMPLETE
+
+The final application must:
+
+1. Run locally on a Windows computer.
+2. Have a professional industrial interface.
+3. Have a working navigation system.
+4. Configure different industrial ETP processes.
+5. Track sludge generation from each configured source.
+6. Show how much sludge is generated per day.
+7. Show wet sludge volume per m³ of wastewater treated.
+8. Calculate wet sludge mass per metric tonne when valid mass data exists.
+9. Calculate dry-solids mass per metric tonne when valid mass and TS data exist.
+10. Show TSS mass balance where the required data is available.
+11. Distinguish generation, transfer, withdrawal and inventory.
+12. Store actual operating records.
+13. Handle missing data safely.
+14. Record laboratory characterisation.
+15. Calculate moisture and TS from raw measurements.
+16. Track settling and dewaterability tests.
+17. Analyse handling difficulties.
+18. Track corrective actions and results.
+19. Calculate stage-wise and overall volume reduction.
+20. Track separated liquid and dry-solids information where measured.
+21. Track storage and inventory.
+22. Track inspections and environmental observations.
+23. Maintain a versioned regulatory reference library.
+24. Store plant-specific consent conditions with source and page references.
+25. Track transportation and final disposal evidence.
+26. Compare handling technologies.
+27. Compare costs using a valid dry-solids basis.
+28. Generate useful reports.
+29. Maintain an audit trail.
+30. Persist data after restart.
+31. Pass applicable automated tests.
+32. Document all known limitations and pending evidence.
+
+28. FINAL INSTRUCTIONS TO THE AI DEVELOPMENT AGENT
+
+Work as an engineering development team, not as a code generator that produces a quick visual sample.
+
+Do not skip requirements because they are complex.
+
+Do not replace a working module with a static screen.
+
+Do not invent industrial measurements.
+
+Do not invent sludge density.
+
+Do not invent moisture or TS.
+
+Do not invent legal conditions.
+
+Do not invent consent-order contents.
+
+Do not classify all ETP sludge as hazardous.
+
+Do not double-count sludge transfers.
+
+Do not use unrelated datasets to claim AI capabilities.
+
+Do not hide missing values.
+
+Do not claim a feature is complete until it works in the frontend and backend.
+
+Do not claim tests passed unless they have actually run.
+
+Prioritise engineering correctness, transparent calculations, traceable records, professional UI/UX, and reliable local operation.
+
+If a missing source document prevents a plant-specific decision, build the feature with a pending-verification status and clearly identify the document needed.
+
+If the environment cannot execute a command or access a required source, explain the limitation instead of fabricating a result.
+
+Final handover
+
+At the end, provide:
+
+1. Completed features.
+2. Project folder structure.
+3. Database design.
+4. Available APIs.
+5. Calculation methods.
+6. Testing results.
+7. Local setup instructions.
+8. Exact start and stop instructions.
+9. Local application URL.
+10. Known limitations.
+11. Pending demonstration-plant documents.
+12. Pending compliance verification.
+13. Any external dataset used and its validation results.
+14. Any model trained and its actual evaluation results, if applicable.
+
+FINAL PRODUCT VISION:
+
+A professional industrial ETP sludge management and monitoring platform that provides complete traceability from wastewater treatment and sludge generation through characterisation, handling, volume reduction, storage, compliance, transportation and final disposal.
+
+The application must turn real industrial records into reliable operational information and evidence-based engineering decisions.

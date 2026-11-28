@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F4F7FA"/>
+      <stop offset="1" stop-color="#EAF1F5"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0B1929"/>
+      <stop offset="1" stop-color="#132438"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#008C95"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B1929" flood-opacity=".10"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="130" fill="url(#header)"/>
+  <rect x="48" y="34" width="62" height="62" rx="14" fill="#45C7C3"/>
+  <path d="M79 43C66 60 58 72 58 84c0 12 9 21 21 21s21-9 21-21c0-12-8-24-21-41Z" fill="#F4F7FA"/>
+  <path d="M69 83h20v13H69zm-4 13h28" fill="#238B57" stroke="#238B57" stroke-width="2"/>
+  <text x="130" y="65" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="36" font-weight="700">ETP Sludge Intelligence</text>
+  <text x="132" y="99" fill="#45C7C3" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">LOCAL-FULL STACK SYSTEM ARCHITECTURE</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="185" width="345" height="680" rx="18" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="55" y="185" width="345" height="76" rx="18" fill="#0B1929"/>
+    <rect x="55" y="243" width="345" height="18" fill="#0B1929"/>
+    <text x="82" y="232" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">Presentation Layer</text>
+
+    <g font-family="Arial, sans-serif">
+      <rect x="82" y="290" width="291" height="108" rx="12" fill="#F8FAFC" stroke="#008C95" stroke-width="2"/>
+      <text x="105" y="324" fill="#0B1929" font-size="19" font-weight="700">React + TypeScript</text>
+      <text x="105" y="352" fill="#64748B" font-size="15">Welcome · Command Centre</text>
+      <text x="105" y="376" fill="#64748B" font-size="15">Module pages &amp; forms</text>
+
+      <rect x="82" y="420" width="291" height="108" rx="12" fill="#F8FAFC" stroke="#45C7C3" stroke-width="2"/>
+      <text x="105" y="454" fill="#0B1929" font-size="19" font-weight="700">Shared UI System</text>
+      <text x="105" y="482" fill="#64748B" font-size="15">Tailwind · Recharts · Lucide</text>
+      <text x="105" y="506" fill="#64748B" font-size="15">Status, alerts &amp; provenance</text>
+
+      <rect x="82" y="550" width="291" height="108" rx="12" fill="#F8FAFC" stroke="#238B57" stroke-width="2"/>
+      <text x="105" y="584" fill="#0B1929" font-size="19" font-weight="700">React Context</text>
+      <text x="105" y="612" fill="#64748B" font-size="15">Active plant · Automation</text>
+      <text x="105" y="636" fill="#64748B" font-size="15">Operator-intake state</text>
+
+      <rect x="82" y="680" width="291" height="108" rx="12" fill="#F8FAFC" stroke="#A67C52" stroke-width="2"/>
+      <text x="105" y="714" fill="#0B1929" font-size="19" font-weight="700">API Client</text>
+      <text x="105" y="742" fill="#64748B" font-size="15">Central fetch wrapper</text>
+      <text x="105" y="766" fill="#64748B" font-size="15">JSON responses &amp; errors</text>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="500" y="185" width="440" height="680" rx="18" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="500" y="185" width="440" height="76" rx="18" fill="#008C95"/>
+    <rect x="500" y="243" width="440" height="18" fill="#008C95"/>
+    <text x="527" y="232" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">Application &amp; API Layer</text>
+
+    <g font-family="Arial, sans-serif">
+      <rect x="527" y="290" width="386" height="82" rx="12" fill="#EDF9F9" stroke="#008C95" stroke-width="2"/>
+      <text x="550" y="325" fill="#0B1929" font-size="19" font-weight="700">Express Server</text>
+      <text x="550" y="352" fill="#64748B" font-size="15">127.0.0.1:3000 · Vite / static dist</text>
+
+      <rect x="527" y="390" width="386" height="82" rx="12" fill="#F8FAFC" stroke="#008C95" stroke-width="2"/>
+      <text x="550" y="425" fill="#0B1929" font-size="19" font-weight="700">Modular REST API</text>
+      <text x="550" y="452" fill="#64748B" font-size="15">/api/v1/* · Zod validation · plant checks</text>
+
+      <rect x="527" y="490" width="386" height="136" rx="12" fill="#F8FAFC" stroke="#008C95" stroke-width="2"/>
+      <text x="550" y="525" fill="#0B1929" font-size="19" font-weight="700">Domain API Routes</text>
+      <text x="550" y="553" fill="#64748B" font-size="15">Generation · Characterisation · Handling</text>
+      <text x="550" y="578" fill="#64748B" font-size="15">Chemicals · Inventory · Compliance</text>
+      <text x="550" y="603" fill="#64748B" font-size="15">Technology · Reports · Recommendations</text>
+
+      <rect x="527" y="644" width="386" height="136" rx="12" fill="#F8FAFC" stroke="#238B57" stroke-width="2"/>
+      <text x="550" y="679" fill="#0B1929" font-size="19" font-weight="700">Calculation &amp; Evidence Services</text>
+      <text x="550" y="707" fill="#64748B" font-size="15">Pure engineering calculations</text>
+      <text x="550" y="732" fill="#64748B" font-size="15">Forecast · reconciliation · diagnostics</text>
+      <text x="550" y="757" fill="#64748B" font-size="15">Provenance · data-quality safeguards</text>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1040" y="185" width="505" height="680" rx="18" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="1040" y="185" width="505" height="76" rx="18" fill="#132438"/>
+    <rect x="1040" y="243" width="505" height="18" fill="#132438"/>
+    <text x="1067" y="232" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">SQLite Persistence &amp; Audit</text>
+
+    <g font-family="Arial, sans-serif">
+      <rect x="1067" y="290" width="451" height="82" rx="12" fill="#EDF3F7" stroke="#132438" stroke-width="2"/>
+      <text x="1090" y="325" fill="#0B1929" font-size="19" font-weight="700">SQLite Database</text>
+      <text x="1090" y="352" fill="#64748B" font-size="15">Local-first storage · WAL · migrations</text>
+
+      <rect x="1067" y="390" width="451" height="82" rx="12" fill="#F8FAFC" stroke="#132438" stroke-width="2"/>
+      <text x="1090" y="425" fill="#0B1929" font-size="19" font-weight="700">Configuration &amp; Operating Records</text>
+      <text x="1090" y="452" fill="#64748B" font-size="15">Plant · wastewater · sludge · chemicals</text>
+
+      <rect x="1067" y="490" width="451" height="82" rx="12" fill="#F8FAFC" stroke="#132438" stroke-width="2"/>
+      <text x="1090" y="525" fill="#0B1929" font-size="19" font-weight="700">Engineering Evidence</text>
+      <text x="1090" y="552" fill="#64748B" font-size="15">Samples · characterisation · inventory</text>
+
+      <rect x="1067" y="590" width="451" height="82" rx="12" fill="#F8FAFC" stroke="#132438" stroke-width="2"/>
+      <text x="1090" y="625" fill="#0B1929" font-size="19" font-weight="700">Compliance &amp; Technology Records</text>
+      <text x="1090" y="652" fill="#64748B" font-size="15">Consent · classification · CAPEX/OPEX</text>
+
+      <rect x="1067" y="690" width="451" height="82" rx="12" fill="#FFF8EB" stroke="#E9A23B" stroke-width="2"/>
+      <text x="1090" y="725" fill="#0B1929" font-size="19" font-weight="700">Append-Only Audit Trail</text>
+      <text x="1090" y="752" fill="#64748B" font-size="15">Changes · verification · operator actions</text>
+    </g>
+  </g>
+
+  <path d="M400 390H500" stroke="#008C95" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M940 390H1040" stroke="#008C95" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M1040 780H940" stroke="#238B57" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M500 780H400" stroke="#238B57" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="410" y="350" width="80" height="28" rx="14" fill="#EDF9F9"/>
+    <text x="450" y="369" text-anchor="middle" fill="#008C95" font-size="12" font-weight="700">HTTP/JSON</text>
+    <rect x="950" y="350" width="80" height="28" rx="14" fill="#EDF9F9"/>
+    <text x="990" y="369" text-anchor="middle" fill="#008C95" font-size="12" font-weight="700">SQL / ORM-free</text>
+  </g>
+
+  <rect x="55" y="910" width="1490" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="80" y="941" fill="#64748B" font-family="Arial, sans-serif" font-size="15">
+    <tspan font-weight="700" fill="#0B1929">Primary safeguards:</tspan>
+    <tspan> Missing data remains unavailable · Confirmed/provisional records stay separated · No fabricated measurements · Human approval required for recommendations</tspan>
+  </text>
+</svg>
